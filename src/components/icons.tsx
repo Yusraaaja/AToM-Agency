@@ -144,11 +144,22 @@ export function InstagramIcon(props: IconProps) {
   );
 }
 
+export function ChartIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M4 19h16" />
+      <path d="M6.5 16v-4M11 16V7M15.5 16v-6" />
+      <path d="m5 8 4-3 4 2 5-4" />
+    </BaseIcon>
+  );
+}
+
 export function ServiceIcon({
   name,
   ...props
-}: IconProps & { name: IconName }) {
+}: IconProps & { name: IconName | "chart" }) {
   if (name === "globe") return <GlobeIcon {...props} />;
   if (name === "app") return <AppIcon {...props} />;
+  if (name === "chart") return <ChartIcon {...props} />;
   return <WorkflowIcon {...props} />;
 }

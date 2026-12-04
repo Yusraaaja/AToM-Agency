@@ -94,6 +94,13 @@ src/
   lib/whatsapp.ts     pembuat tautan wa.me
 ```
 
+## Dokumentasi tambahan
+
+- `WEBSITE_CONVERSION_STRATEGY.md` — alur konversi, daftar CTA, dan event tracking.
+- `CAMPAIGN_CONFIGURATION.md` — cara mengaktifkan/menonaktifkan kampanye scarcity & urgency.
+- `PROGRESS.md` — ringkasan pekerjaan dan konfigurasi yang masih tertunda.
+- `BUSINESS_READINESS_CHECKLIST.md` — kesiapan bisnis, konfigurasi pemilik, dan kebutuhan pengembangan lanjutan.
+
 ## Deploy ke Vercel
 
 1. Push proyek ke repository Git.

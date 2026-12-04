@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { Brand } from "@/components/Brand";
 import { ArrowUpRightIcon, CloseIcon, MenuIcon } from "@/components/icons";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -17,6 +20,10 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
@@ -25,11 +32,14 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
         scrolled || menuOpen
-          ? "border-line/80 bg-ink/95 shadow-[0_8px_30px_-24px_rgba(0,0,0,0.9)] backdrop-blur-sm"
+          ? "border-line/80 bg-ink/95 shadow-[0_8px_30px_-24px_rgba(0,0,0,0.9)] backdrop-blur-md"
           : "border-transparent bg-ink"
       }`}
     >
@@ -39,26 +49,31 @@ export function Navbar() {
       >
         <Brand onClick={() => setMenuOpen(false)} />
 
-        <div className="col-start-2 hidden items-center gap-8 lg:flex">
-          <ul className="flex items-center gap-7">
+        <div className="col-start-2 hidden items-center gap-7 lg:flex">
+          <ul className="flex items-center gap-6">
             {siteConfig.navigation.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
-                  className="text-sm font-medium text-paper/70 transition-colors hover:text-accent"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`text-sm font-medium transition-colors ${
+                    isActive(item.href)
+                      ? "text-accent"
+                      : "text-paper/70 hover:text-accent"
+                  }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <a
-            href="#kontak"
+          <Link
+            href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-paper"
           >
-            Konsultasi Gratis
+            {siteConfig.navCta}
             <ArrowUpRightIcon className="h-4 w-4" />
-          </a>
+          </Link>
         </div>
 
         <button
@@ -79,24 +94,27 @@ export function Navbar() {
             <ul className="flex flex-col">
               {siteConfig.navigation.map((item) => (
                 <li key={item.href} className="border-b border-line/60 last:border-b-0">
-                  <a
+                  <Link
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block py-3.5 font-display text-lg font-semibold text-copy transition-colors hover:text-accent"
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`block py-3.5 font-display text-lg font-semibold transition-colors ${
+                      isActive(item.href) ? "text-accent" : "text-copy hover:text-accent"
+                    }`}
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
-            <a
-              href="#kontak"
+            <Link
+              href="/contact"
               onClick={() => setMenuOpen(false)}
               className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-3 text-sm font-bold text-ink transition-colors hover:bg-paper"
             >
-              Konsultasi Gratis
+              {siteConfig.navCta}
               <ArrowUpRightIcon className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
         </div>
       ) : null}

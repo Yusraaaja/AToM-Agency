@@ -1,53 +1,36 @@
 import { siteConfig } from "@/config/site";
 import { Section } from "@/components/Section";
+import { EditorialTitle } from "@/components/EditorialTitle";
 
 export function WorkProcess() {
   const { process } = siteConfig;
 
   return (
     <Section
-      id="proses"
-      eyebrow="Alur Kerja"
-      title={process.title}
+      id="cara-kerja"
+      eyebrow={process.eyebrow}
+      title={<EditorialTitle title={process.title} accent={process.titleAccent} />}
       description={process.description}
-      className="border-t border-line/70 bg-ink-soft/30"
+      tone="light"
     >
-      <div className="relative mt-16 hidden lg:block">
-        <div className="absolute left-5 right-5 top-5 h-px bg-line" aria-hidden="true" />
-        <ol className="relative grid grid-cols-6 gap-5">
+      <div className="relative mt-14">
+        {/* Garis timeline horizontal (desktop) / vertikal (mobile) */}
+        <div className="pointer-events-none absolute left-4 top-0 hidden h-full w-px bg-ink/15 lg:left-0 lg:top-5 lg:block lg:h-px lg:w-full" aria-hidden="true" />
+
+        <ol className="relative grid gap-8 pl-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-5 lg:pl-0">
           {process.steps.map((step) => (
             <li key={step.number} className="relative">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-accent/50 bg-ink font-mono text-xs font-bold text-accent">
+              <span className="absolute -left-10 top-1 flex h-8 w-8 items-center justify-center rounded-full border border-ink/15 bg-paper font-mono text-[10px] font-bold text-surface lg:static lg:mb-6 lg:flex">
                 {step.number}
               </span>
-              <h3 className="mt-5 font-display text-lg font-bold tracking-tight text-copy">
+              <h3 className="font-display text-lg font-bold tracking-tight text-ink">
                 {step.title}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-paper/60">
-                {step.description}
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-ink/65">{step.description}</p>
             </li>
           ))}
         </ol>
       </div>
-
-      <ol className="relative mt-12 space-y-8 border-l border-line pl-9 lg:hidden">
-        {process.steps.map((step) => (
-          <li key={step.number} className="relative">
-            <span className="absolute -left-4 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-accent/50 bg-ink font-mono text-[10px] font-bold text-accent">
-              {step.number}
-            </span>
-            <div className="pl-11">
-              <h3 className="font-display text-xl font-bold tracking-tight text-copy">
-                {step.title}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-paper/60">
-                {step.description}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ol>
     </Section>
   );
 }

@@ -1,472 +1,557 @@
 /**
- * SUMBER TUNGGAL KONTEN AToM
- * --------------------------
- * Semua data publik yang mudah berubah (kontak, harga, layanan, portfolio,
- * affiliate, FAQ) dikelola di file ini. Komponen hanya membaca dari sini.
- *
- * Nilai dengan tanda "BELUM DIKONFIRMASI" adalah placeholder yang sengaja
- * dibuat kosong/tidak aktif. Isi sebelum produksi.
+ * SUMBER TUNGGAL KONTEN SOLVORA
+ * -----------------------------
+ * Semua teks publik berada di file ini. Komponen hanya membaca dari sini.
+ * Tidak ada nomor WhatsApp, email, domain, komisi, atau hasil bisnis rekaan.
+ * Konten lama AToM tetap ada di ./legacy.ts sebagai lapisan kompatibilitas.
  */
 
-export type IconName = "globe" | "app" | "workflow";
+import { siteConfig as legacy } from "./legacy";
 
-export type ProjectStatus =
-  | "Prototype"
-  | "In Development"
-  | "Pilot"
-  | "Completed"
-  | "Perlu dikonfirmasi";
+export type {
+  IconName,
+  ProjectStatus,
+  CampaignType,
+  NavItem,
+  ServiceItem,
+  PortfolioItem,
+  ProblemItem,
+  ServicePackage,
+  AdvantageItem,
+  CampaignConfig,
+  AffiliateTier,
+  FaqItem,
+  ProcessStep,
+} from "./legacy";
 
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-export interface ServiceItem {
+export type SolutionCategory = {
   id: string;
   number: string;
   title: string;
   description: string;
   examples: string[];
-  icon: IconName;
-  consultationMessage: string;
-}
+  icon: "globe" | "app" | "workflow" | "chart";
+  whatsappMessage: string;
+};
 
-export interface PortfolioItem {
+export type CaseStudyStatus =
+  | "Prototype"
+  | "In Development"
+  | "Internal Use"
+  | "Perlu dikonfirmasi";
+
+export type CaseStudyVisual = "orders" | "publication" | "system" | "hub";
+
+export type CaseStudy = {
   id: string;
   name: string;
   category: string;
   summary: string;
+  /** Elemen antarmuka yang ditampilkan pada kartu — bukan klaim hasil. */
+  showcase: string[];
   problem: string;
+  approach: string;
   solution: string;
+  implementation: string;
   features: string[];
-  /** Kosongkan sampai teknologi yang benar-benar digunakan dapat diverifikasi. */
   technologies: string[];
-  /** Path gambar di /public. Kosongkan untuk memakai ilustrasi placeholder. */
+  status: CaseStudyStatus;
+  visual: CaseStudyVisual;
   image?: string;
   imageAlt?: string;
-  status: ProjectStatus;
-  /** Kosongkan jika demo belum tersedia. Jangan isi dengan URL palsu. */
-  demoUrl?: string;
-  visual: "system" | "publication" | "hub" | "library";
-}
-
-export interface AffiliateTier {
-  id: string;
-  name: string;
-  description: string;
-  initialCommission: number;
-  increment: number;
-  maximumCommission: number;
-}
-
-export interface FaqItem {
-  question: string;
-  answer: string;
-}
-
-export interface ProcessStep {
-  number: string;
-  title: string;
-  description: string;
-}
-
-/** Kontak bertipe string agar placeholder kosong tetap bisa diperiksa saat runtime. */
-const contactInfo: {
-  whatsappNumber: string;
-  email: string;
-  instagram: string;
-  domain: string;
-} = {
-  /**
-   * BELUM DIKONFIRMASI. Isi dengan nomor WhatsApp bisnis dalam format
-   * internasional tanpa tanda +, misalnya "6281234567890".
-   * Jika kosong, tombol WhatsApp membuka pilih kontak dengan pesan siap kirim.
-   */
-  whatsappNumber: "",
-  /** BELUM DIKONFIRMASI. Kosongkan agar tidak ditampilkan. */
-  email: "",
-  /** BELUM DIKONFIRMASI. Kosongkan agar tidak ditampilkan. */
-  instagram: "",
-  /** BELUM DIKONFIRMASI. Isi domain final setelah tersedia. */
-  domain: "",
+  discussionMessage: string;
 };
 
-export const siteConfig = {
+export type BusinessNeed = {
+  id: string;
+  label: string;
+  description: string;
+  whatsappMessage: string;
+};
+
+export type InsightArticle = {
+  slug: string;
+  title: string;
+  category: string;
+  date: string;
+  excerpt: string;
+  body?: string;
+};
+
+const solvora = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   brand: {
-    name: "AToM",
-    fullName: "Arsitektur Teknologi & Otomasi Mandiri",
-    tagline: "Teknologi yang bekerja untuk kebutuhan nyata.",
+    name: "SOLVORA",
+    fullName: "Digital Business Solutions",
+    category: "Digital Business Solutions",
+    essence: "Simplifying Business Through Technology.",
+    tagline: "Bisnis Lebih Teratur. Bertumbuh Lebih Mudah.",
     description:
-      "AToM adalah penyedia solusi digital untuk website, aplikasi khusus, dan sistem otomasi bagi bisnis maupun organisasi.",
-    /**
-     * Aset SVG identitas dibuat ulang dari arah brief (geometris A + orbit).
-     * Belum merupakan file logo final yang disetujui — ganti bila tersedia.
-     */
+      "SOLVORA membantu UMKM dan bisnis yang sedang berkembang menyelesaikan masalah operasional, administrasi, dan alur kerja melalui solusi digital yang praktis, terukur, dan sesuai kebutuhan bisnis.",
+    positioning:
+      "SOLVORA bukan sekadar jasa pembuatan website. Kami adalah partner solusi digital yang membantu bisnis bekerja lebih terstruktur dan efisien.",
+    philosophy:
+      "Problem First, Technology Second. Kami memahami kebutuhan bisnis lebih dulu, lalu merancang solusi yang paling relevan.",
+    principles: [
+      "Problem First, Technology Second.",
+      "Setiap bisnis memiliki kebutuhan berbeda.",
+      "Tidak semua masalah membutuhkan aplikasi custom.",
+      "Solusi harus sesuai dengan skala dan kondisi bisnis.",
+      "Teknologi harus menyederhanakan pekerjaan, bukan menambah kerumitan.",
+    ],
+    approachExamples: [
+      { need: "Kebutuhan masih sederhana", solution: "Spreadsheet terstruktur" },
+      { need: "Pelaporan masih manual", solution: "Dashboard & automation" },
+      { need: "Pesanan dan stok mulai kompleks", solution: "Sistem manajemen bisnis" },
+      { need: "Proses bisnis memiliki kebutuhan khusus", solution: "Custom business system" },
+    ],
+    audience: [
+      "UMKM produksi dan manufaktur skala kecil",
+      "Retail dan perdagangan",
+      "Bisnis jasa",
+      "F&B",
+      "Bisnis yang sedang berkembang dan mulai membutuhkan sistem operasional",
+    ],
+    /** Aset resmi hasil ekstraksi dari brand board SOLVORA. */
     logo: {
-      main: "/brand/atom-logo.svg",
-      light: "/brand/atom-logo-light.svg",
-      icon: "/brand/atom-icon.svg",
-      iconLight: "/brand/atom-icon-light.svg",
+      main: "/brand/solvora-logo.png",
+      light: "/brand/solvora-logo-light.png",
+      full: "/brand/solvora-logo-full.png",
+      icon: "/brand/solvora-icon.png",
+      iconLight: "/brand/solvora-icon-light.png",
     },
   },
 
-  contact: contactInfo,
+  contact: {
+    /** Nomor dari commit origin/main 4b24a11 (Update default WhatsApp number). */
+    whatsappNumber: "6288270801832",
+    email: "",
+    instagram: "",
+    domain: "",
+  },
 
   navigation: [
-    { label: "Beranda", href: "#beranda" },
-    { label: "Layanan", href: "#layanan" },
-    { label: "Portfolio", href: "#portfolio" },
-    { label: "Program Affiliate", href: "#affiliate" },
-    { label: "FAQ", href: "#faq" },
-  ] satisfies NavItem[],
+    { label: "Home", href: "/" },
+    { label: "Solutions", href: "/solutions" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "About", href: "/about" },
+    { label: "Insights", href: "/insights" },
+    { label: "Contact", href: "/contact" },
+  ],
+
+  navCta: "Konsultasi Sekarang",
 
   hero: {
-    headline: "Teknologi yang Bekerja untuk Kebutuhan Nyata.",
-    headlineLines: {
-      top: "Teknologi yang",
-      accent: "BEKERJA UNTUK",
-      bottom: "Kebutuhan Nyata.",
-    },
+    eyebrow: "Digital Business Solutions",
+    headline: "Teknologi yang Bekerja untuk Kebutuhan Bisnis Anda.",
+    headlineAccent: "Bekerja untuk",
     subheadline:
-      "Bangun kehadiran digital, sederhanakan pekerjaan, dan kembangkan bisnis melalui website, aplikasi khusus, serta sistem otomasi yang dirancang sesuai kebutuhan.",
-    primaryCta: "Konsultasikan Proyek",
-    secondaryCta: "Lihat Portfolio",
-    capabilities: ["Website", "Aplikasi khusus", "Sistem otomasi"],
+      "Setiap bisnis memiliki tantangan yang berbeda. SOLVORA membantu Anda menyederhanakan pekerjaan, menata operasional, dan membangun sistem digital yang sesuai dengan kebutuhan bisnis.",
+    primaryCta: "Konsultasikan Bisnis Anda",
+    secondaryCta: "Lihat Solusi Kami",
+    capabilities: ["Business Management", "Automation", "Digital Presence", "Custom Systems"],
   },
 
-  services: {
-    title: "Solusi Digital untuk Setiap Kebutuhan.",
-    titleAccent: "Setiap",
+  solutions: {
+    eyebrow: "OUR SOLUTIONS",
+    title: "Solusi Digital untuk Setiap Kebutuhan Bisnis.",
+    titleAccent: "Setiap Kebutuhan",
     description:
-      "Pilih solusi yang sesuai dengan tantangan Anda. Setiap proyek dibahas terlebih dahulu agar ruang lingkupnya jelas.",
+      "Kami tidak memaksakan satu teknologi untuk semua masalah. Kami memahami kebutuhan bisnis Anda terlebih dahulu, kemudian merancang solusi yang paling relevan.",
+    ctaLabel: "Pelajari Solusi",
     items: [
       {
-        id: "website",
+        id: "management",
         number: "01",
-        title: "Website Development",
+        title: "Business Management Solutions",
         description:
-          "Pengembangan website profesional untuk membantu bisnis dan organisasi membangun kehadiran digital.",
+          "Kelola aktivitas bisnis dengan lebih terstruktur melalui sistem yang membantu Anda memantau dan mengendalikan operasional.",
         examples: [
-          "Website UMKM dan restoran",
-          "Company profile",
-          "Landing page",
-          "Katalog produk dan layanan",
-        ],
-        icon: "globe",
-        consultationMessage:
-          "Halo AToM, saya ingin berkonsultasi tentang pengembangan website untuk bisnis atau organisasi saya.",
-      },
-      {
-        id: "application",
-        number: "02",
-        title: "Custom Application",
-        description:
-          "Pengembangan aplikasi berdasarkan kebutuhan, proses kerja, dan sistem operasional klien.",
-        examples: [
-          "Sistem informasi sekolah",
-          "Sistem manajemen magang",
-          "Aplikasi perpustakaan",
-          "Dashboard dan sistem administrasi",
+          "Order Management",
+          "Inventory Management",
+          "Business Dashboard",
+          "Sales & Financial Tracking",
+          "Production Management",
+          "Reporting System",
         ],
         icon: "app",
-        consultationMessage:
-          "Halo AToM, saya ingin mendiskusikan pengembangan aplikasi khusus sesuai proses kerja kami.",
+        whatsappMessage:
+          "Halo SOLVORA, saya ingin berkonsultasi tentang Business Management Solutions untuk operasional bisnis kami.",
       },
       {
         id: "automation",
-        number: "03",
-        title: "Automation & Systems",
+        number: "02",
+        title: "Business Process Automation",
         description:
-          "Solusi digital untuk membantu menyederhanakan pekerjaan berulang dan meningkatkan efisiensi proses kerja.",
+          "Kurangi pekerjaan berulang dan sederhanakan proses administrasi agar waktu dan tenaga dapat digunakan untuk hal yang lebih penting.",
         examples: [
-          "Otomasi alur kerja",
-          "Pengolahan informasi",
-          "Integrasi layanan digital",
-          "Sistem otomasi sesuai kebutuhan",
+          "Workflow Automation",
+          "Automated Reporting",
+          "Data Integration",
+          "Notification Automation",
+          "Administrative Automation",
         ],
         icon: "workflow",
-        consultationMessage:
-          "Halo AToM, saya ingin berkonsultasi tentang otomasi proses kerja dan sistem digital untuk organisasi kami.",
+        whatsappMessage:
+          "Halo SOLVORA, saya ingin mendiskusikan otomatisasi proses dan administrasi bisnis kami.",
       },
-    ] satisfies ServiceItem[],
+      {
+        id: "presence",
+        number: "03",
+        title: "Digital Presence & Sales Solutions",
+        description:
+          "Bangun kehadiran digital yang profesional agar bisnis lebih mudah ditemukan, dipercaya, dan dijangkau pelanggan.",
+        examples: [
+          "Business Website",
+          "Landing Page",
+          "Digital Catalog",
+          "Product Showcase",
+          "Lead Generation Website",
+        ],
+        icon: "globe",
+        whatsappMessage:
+          "Halo SOLVORA, saya ingin berkonsultasi tentang website atau kehadiran digital bisnis kami.",
+      },
+      {
+        id: "custom",
+        number: "04",
+        title: "Custom Business Systems",
+        description:
+          "Bangun sistem digital yang dirancang berdasarkan alur kerja dan kebutuhan spesifik bisnis Anda.",
+        examples: [
+          "Custom Web Application",
+          "Internal Management System",
+          "Customer Management",
+          "Employee Management",
+          "Operational Information System",
+        ],
+        icon: "chart",
+        whatsappMessage:
+          "Halo SOLVORA, kami memiliki alur kerja khusus dan ingin mendiskusikan custom business system.",
+      },
+    ] as SolutionCategory[],
   },
 
-  portfolio: {
+  caseStudies: {
+    eyebrow: "SELECTED WORKS",
     title: "Proyek dan Solusi yang Kami Bangun.",
+    titleAccent: "Kami Bangun",
     description:
-      "Berikut adalah contoh arah pengembangan yang dikerjakan AToM. Detail teknis, status, dan tautan demo akan diperbarui setelah dapat diverifikasi.",
-    note: "Status proyek, daftar teknologi, dan screenshot pada halaman ini masih berupa konfigurasi awal dan perlu dikonfirmasi sebelum dipublikasikan.",
+      "Setiap proyek dimulai dari kebutuhan yang berbeda. Berikut beberapa karya dan sistem yang kami kembangkan untuk menyelesaikan tantangan digital dan operasional.",
+    note: "Status ditampilkan apa adanya. Ilustrasi pada kartu adalah mockup representatif, bukan screenshot klien. Tidak ada klaim pengguna, pendapatan, atau efisiensi tanpa pengukuran.",
     items: [
       {
-        id: "atom-sinergi",
-        name: "AToM SiNERGi",
-        category: "Sistem Informasi",
+        id: "mf-sport-apparel",
+        name: "MF SPORT APPAREL",
+        category: "Business Management / Order Management",
         summary:
-          "Sistem Informasi & Evaluasi Kerja Magang Mandiri untuk memusatkan pengelolaan data magang.",
+          "Sistem pengelolaan pesanan apparel yang membantu menyusun informasi pesanan, ukuran, pembayaran, dan proses produksi dalam satu alur kerja yang lebih terstruktur.",
+        showcase: ["Order management interface", "Data ukuran & pesanan", "Status pembayaran", "Informasi produksi"],
         problem:
-          "Kebutuhan akan satu tempat untuk mengelola data peserta magang dan catatan evaluasi kerja.",
+          "Informasi pesanan, ukuran, pembayaran, dan produksi perlu disusun dalam satu alur agar lebih mudah dipantau.",
+        approach:
+          "Memetakan tahapan pesanan apparel dan kebutuhan kontrol, lalu menyusun struktur workbook yang dapat dipakai berulang.",
         solution:
-          "Rancangan sistem informasi dengan alur data magang, pencatatan evaluasi, dan tampilan ringkas untuk pemantauan.",
-        features: [
-          "Pencatatan data peserta",
-          "Evaluasi kerja",
-          "Ringkasan status magang",
-        ],
-        technologies: [],
-        status: "Perlu dikonfirmasi",
-        visual: "system",
+          "Workbook dengan lembar INPUT PO, DETAIL ORDER, PEMBAYARAN, ANALISA MODAL, CONTROL PO, DASHBOARD, MASTER HARGA, dan PETUNJUK.",
+        implementation:
+          "Artefak workbook telah disusun. Status penggunaan produksi perlu dikonfirmasi sebelum diklaim sebagai sistem yang dipakai klien.",
+        features: ["Input PO", "Data ukuran", "Kontrol pembayaran", "Analisa modal", "Dashboard"],
+        technologies: ["Spreadsheet"],
+        status: "Prototype",
+        visual: "orders",
+        discussionMessage:
+          "Halo SOLVORA, saya tertarik dengan solusi pengelolaan pesanan seperti MF SPORT APPAREL. Boleh kami diskusikan kebutuhan bisnis kami?",
       },
       {
         id: "atom-prisma",
         name: "AToM PRiSMA",
-        category: "Publikasi Informasi",
+        category: "Digital Publishing / Content Management",
         summary:
-          "Publikasi & Rancangan Informasi Sosial Mandiri untuk menyusun dan menyampaikan informasi secara terstruktur.",
+          "Platform untuk membantu proses perancangan dan pengelolaan publikasi informasi melalui template, aset visual, dan alur kerja digital.",
+        showcase: ["Template studio", "Preview desain publikasi", "Pengelolaan aset", "Interface aplikasi"],
         problem:
-          "Kebutuhan akan wadah publikasi informasi sosial yang rapi dan mudah diakses.",
+          "Pegawai membutuhkan cara yang lebih rapi untuk mengunggah foto, memilih template, mengisi informasi acara, dan mengunduh hasil publikasi.",
+        approach:
+          "Memetakan alur pembuatan materi publikasi, lalu merancang antarmuka dan modul pengolahan gambar yang sesuai.",
         solution:
-          "Rancangan antarmuka publikasi dengan struktur konten yang jelas dan alur pembaharuan informasi.",
-        features: [
-          "Struktur konten publikasi",
-          "Halaman informasi",
-          "Tampilan responsif",
-        ],
-        technologies: [],
-        status: "Perlu dikonfirmasi",
+          "Aplikasi web dengan alur unggah media, pengelolaan proyek, template, rendering gambar, autentikasi, dan audit.",
+        implementation:
+          "Dibangun sebagai aplikasi internal dengan pengujian otomatis. Tidak dipublikasikan secara publik dan bukan proyek klien berbayar.",
+        features: ["Unggah media", "Template publikasi", "Rendering gambar", "Audit"],
+        technologies: ["Python", "Flask", "SQLAlchemy", "Pillow"],
+        status: "Internal Use",
         visual: "publication",
+        discussionMessage:
+          "Halo SOLVORA, saya ingin mendiskusikan platform publikasi serupa AToM PRiSMA untuk organisasi kami.",
       },
       {
-        id: "schoolhub",
-        name: "SchoolHub",
-        category: "Sistem Sekolah",
+        id: "atom-sinergi",
+        name: "AToM SiNERGi",
+        category: "Operational Management System",
         summary:
-          "Rancangan pusat informasi sekolah untuk membantu pengelolaan dan akses informasi secara terpadu.",
-        problem: "Kebutuhan akan akses informasi sekolah yang lebih teratur.",
+          "Sistem informasi dan evaluasi kerja magang mandiri yang membantu koordinasi aktivitas, pengelolaan tugas, dan pemantauan kehadiran dalam satu platform.",
+        showcase: ["Dashboard", "Task management", "Presence monitoring", "Role-based interface"],
+        problem:
+          "Data peserta, tugas, laporan, dan riwayat bantuan perlu dikelola dalam satu tempat yang dapat dipantau.",
+        approach:
+          "Memetakan peran pengguna dan alur kerja magang, lalu membangun sistem bertahap yang berjalan di jaringan lokal.",
         solution:
-          "Konsep dashboard sekolah dengan pengelolaan informasi dan navigasi yang sederhana.",
-        features: [
-          "Dashboard informasi",
-          "Navigasi ringkas",
-          "Tampilan adaptif",
-        ],
-        technologies: [],
-        status: "Perlu dikonfirmasi",
-        visual: "hub",
+          "Aplikasi web dengan pencatatan peserta, penugasan, kalender, request help, laporan, export CSV, dan audit viewer.",
+        implementation:
+          "Pengembangan berjalan bertahap. Fitur laporan dan operasi admin telah dibangun; tahap kesiapan rilis masih berlangsung.",
+        features: ["Dashboard", "Manajemen tugas", "Pemantauan kehadiran", "Role-based access"],
+        technologies: ["Python", "Flask", "SQLAlchemy", "SQLite"],
+        status: "In Development",
+        visual: "system",
+        discussionMessage:
+          "Halo SOLVORA, saya ingin mendiskusikan sistem operasional internal seperti AToM SiNERGi untuk organisasi kami.",
       },
-      {
-        id: "perpustakaan-sekolah",
-        name: "Aplikasi Perpustakaan Sekolah",
-        category: "Aplikasi Internal",
-        summary:
-          "Aplikasi perpustakaan sekolah untuk membantu pengelolaan data dan pencarian koleksi.",
-        problem: "Kebutuhan akan pengelolaan data koleksi perpustakaan yang lebih praktis.",
-        solution:
-          "Rancangan aplikasi dengan alur data buku, pencarian koleksi, dan tampilan administrasi.",
-        features: [
-          "Data koleksi",
-          "Pencarian buku",
-          "Tampilan administrasi",
-        ],
-        technologies: [],
-        status: "Perlu dikonfirmasi",
-        visual: "library",
-      },
-    ] as PortfolioItem[],
+    ] as CaseStudy[],
   },
 
-  umkmOffer: {
-    badge: "Penawaran Spesial UMKM",
+  pricing: {
+    eyebrow: "START YOUR DIGITAL JOURNEY",
     title: "Mulai Bangun Kehadiran Digital Bisnis Anda.",
-    titleAccent: "Digital",
+    titleAccent: "Kehadiran Digital",
     description:
-      "Paket sederhana untuk UMKM yang ingin memiliki website dengan informasi bisnis yang jelas dan mudah dihubungi.",
-    packageName: "Paket Website UMKM",
-    price: "Rp500.000",
-    priceNote: "Harga paket. Detail ruang lingkup dikonfirmasi sebelum proyek dimulai.",
-    durationLabel: "Hosting 1 tahun",
+      "Solusi digital tidak harus dimulai dari investasi besar. Pilih titik awal yang sesuai dengan kebutuhan bisnis Anda.",
+    packageName: "Business Website Starter",
+    price: "Mulai dari Rp500.000",
+    priceNote:
+      "Harga awal untuk paket website starter. Bukan harga untuk seluruh jenis layanan.",
+    descriptionPackage:
+      "Website sederhana dan profesional untuk membantu bisnis Anda tampil lebih meyakinkan di dunia digital.",
     includes: [
-      "Website UMKM responsif",
-      "Informasi bisnis",
-      "Menu atau katalog produk",
-      "Lokasi bisnis",
-      "Kontak WhatsApp",
-      "Hosting selama 1 tahun",
+      "Responsive business landing page",
+      "Informasi bisnis dan layanan",
+      "Kontak dan integrasi WhatsApp",
+      "Basic SEO setup",
+      "Deployment sesuai cakupan paket",
     ],
-    notes: [
-      "Domain khusus belum dipastikan termasuk paket.",
-      "Detail ruang lingkup dan kebutuhan tambahan akan dikonfirmasi sebelum proyek dimulai.",
-      "Biaya perpanjangan hosting setelah periode awal akan dikonfirmasi kepada klien.",
-    ],
-    cta: "Pesan Website UMKM",
+    note: "Harga akhir mengikuti kebutuhan dan ruang lingkup proyek. Fitur, jumlah halaman, domain, hosting, maintenance, dan integrasi tambahan dikonfirmasi terlebih dahulu. Tidak ada harga tetap untuk layanan custom.",
+    ctaLabel: "Konsultasikan Paket Ini",
     whatsappMessage:
-      "Halo AToM, saya tertarik memesan Paket Website UMKM (Rp500.000). Saya ingin mengetahui detail ruang lingkup dan langkah selanjutnya.",
+      "Halo SOLVORA, saya tertarik dengan Business Website Starter (mulai dari Rp500.000). Saya ingin mengetahui detail ruang lingkup dan langkah selanjutnya.",
   },
 
-  customDevelopment: {
+  businessNeeds: {
+    eyebrow: "FIND YOUR SOLUTION",
     title: "Punya Kebutuhan Sistem yang Lebih Spesifik?",
+    titleAccent: "Lebih Spesifik",
     description:
-      "Setiap bisnis dan organisasi memiliki proses kerja yang berbeda. AToM membantu merancang dan membangun solusi digital berdasarkan kebutuhan tersebut.",
-    needs: [
-      "Sistem administrasi internal",
-      "Sistem manajemen operasional",
-      "Dashboard monitoring",
-      "Aplikasi berbasis database",
-      "Sistem informasi khusus",
-      "Otomasi proses kerja",
-    ],
-    note: "Biaya proyek custom tidak ditetapkan secara tetap. Estimasi diberikan setelah ruang lingkup didiskusikan.",
-    cta: "Diskusikan Kebutuhan Anda",
-    whatsappMessage:
-      "Halo AToM, saya ingin mendiskusikan kebutuhan sistem atau aplikasi khusus. Boleh saya jelaskan proses kerja dan ruang lingkupnya?",
-  },
-
-  affiliate: {
-    title: "Bangun Penghasilan Bersama AToM.",
-    titleAccent: "Bersama AToM.",
-    description:
-      "Kenal seseorang atau bisnis yang membutuhkan website maupun solusi digital? Hubungkan mereka dengan AToM dan dapatkan komisi dari proyek yang berhasil.",
-    tiers: [
+      "Setiap bisnis memiliki tantangan yang berbeda. Ceritakan bagaimana bisnis Anda berjalan dan bagian mana yang ingin disederhanakan.",
+    ctaLabel: "Diskusikan Kebutuhan Anda",
+    items: [
       {
-        id: "referral",
-        name: "Referral Partner",
-        description:
-          "Memperkenalkan calon klien kepada AToM.",
-        initialCommission: 10,
-        increment: 1,
-        maximumCommission: 20,
+        id: "orders",
+        label: "Pengelolaan pesanan dan pelanggan",
+        description: "Rapikan alur pesanan, data pelanggan, dan tindak lanjut.",
+        whatsappMessage: "Halo SOLVORA, kami ingin mendiskusikan pengelolaan pesanan dan pelanggan.",
       },
       {
-        id: "referral-closing",
+        id: "inventory",
+        label: "Pengelolaan stok dan inventaris",
+        description: "Pantau stok dan pergerakan barang dengan lebih jelas.",
+        whatsappMessage: "Halo SOLVORA, kami ingin mendiskusikan sistem stok dan inventaris.",
+      },
+      {
+        id: "monitoring",
+        label: "Monitoring operasional bisnis",
+        description: "Lihat ringkasan aktivitas bisnis dalam satu tampilan.",
+        whatsappMessage: "Halo SOLVORA, kami ingin mendiskusikan dashboard monitoring operasional.",
+      },
+      {
+        id: "automation",
+        label: "Otomatisasi pekerjaan berulang",
+        description: "Kurangi administrasi manual yang dikerjakan berulang.",
+        whatsappMessage: "Halo SOLVORA, kami ingin mendiskusikan otomatisasi pekerjaan berulang.",
+      },
+      {
+        id: "digital",
+        label: "Website dan kehadiran digital",
+        description: "Bantu pelanggan menemukan dan menghubungi bisnis Anda.",
+        whatsappMessage: "Halo SOLVORA, kami ingin mendiskusikan website dan kehadiran digital bisnis.",
+      },
+      {
+        id: "custom",
+        label: "Sistem khusus sesuai kebutuhan bisnis",
+        description: "Bangun sistem yang mengikuti alur kerja Anda.",
+        whatsappMessage: "Halo SOLVORA, kami memiliki kebutuhan sistem khusus dan ingin mendiskusikannya.",
+      },
+    ] as BusinessNeed[],
+  },
+
+  partnership: {
+    eyebrow: "PARTNER WITH SOLVORA",
+    title: "Bangun Penghasilan Bersama Solusi Digital.",
+    titleAccent: "Bersama Solusi Digital",
+    description:
+      "Kenal dengan pemilik bisnis yang membutuhkan solusi digital? Bergabunglah dalam jaringan kemitraan SOLVORA dan bantu lebih banyak bisnis menemukan solusi yang tepat.",
+    ctaLabel: "Gabung Program Kemitraan",
+    cta: "Gabung Program Kemitraan",
+    audience: [
+      "Graphic designer",
+      "Photographer",
+      "Social media specialist",
+      "Freelancer",
+      "Agency",
+      "Konsultan bisnis",
+      "Penyedia layanan digital",
+    ],
+    collaboration: [
+      "Kolaborasi proyek sesuai keahlian masing-masing.",
+      "Diskusi ruang lingkup dan pembagian peran sebelum proyek dimulai.",
+    ],
+    whatsappMessage:
+      "Halo SOLVORA, saya tertarik bergabung dalam program kemitraan. Saya ingin mengetahui alur dan ketentuannya.",
+    note: "Detail komisi, reward, dan ketentuan program dibahas melalui konsultasi dan belum ditetapkan secara publik.",
+    types: [
+      {
+        name: "Referral Partner",
+        description: "Rekomendasikan calon klien yang membutuhkan solusi digital kepada SOLVORA.",
+      },
+      {
         name: "Referral & Closing Partner",
         description:
-          "Memperkenalkan calon klien sekaligus membantu proses komunikasi dan closing.",
-        initialCommission: 20,
-        increment: 1,
-        maximumCommission: 30,
+          "Berpartisipasi lebih aktif dalam proses komunikasi dan pengembangan peluang bersama SOLVORA.",
       },
-    ] satisfies AffiliateTier[],
-    terms: [
-      "Komisi dihitung dari pembayaran proyek yang diterima AToM, tidak termasuk biaya pihak ketiga.",
-      "Komisi dibayarkan setelah proyek terlaksana dan pembayaran klien diterima.",
-      "Kategori referral dan assisted closing tidak ditumpuk.",
-      "Affiliate tidak boleh menjanjikan harga, fitur, atau deadline tanpa persetujuan AToM.",
-      "Program dapat dihentikan untuk pendaftaran baru oleh AToM, dengan tetap menghormati komisi yang sudah menjadi hak affiliate.",
-      "Detail atribusi calon klien, bukti referral, dan verifikasi kontribusi akan dikonfirmasi oleh AToM.",
     ],
-    cta: "Gabung Program Affiliate",
-    whatsappMessage:
-      "Halo AToM, saya tertarik bergabung dengan Program Affiliate. Saya ingin mengetahui alur pendaftaran dan ketentuan selengkapnya.",
   },
 
   process: {
+    eyebrow: "OUR WORKFLOW",
     title: "Bagaimana Kami Bekerja?",
-    description: "Alur kerja sederhana yang transparan dari awal hingga dukungan lanjutan.",
+    titleAccent: "Kami Bekerja",
+    description:
+      "Alur kerja sederhana yang dirancang untuk memastikan setiap solusi benar-benar sesuai dengan kebutuhan bisnis Anda.",
     steps: [
-      {
-        number: "01",
-        title: "Konsultasi",
-        description: "Memahami kebutuhan, tujuan, dan permasalahan klien.",
-      },
-      {
-        number: "02",
-        title: "Perencanaan",
-        description: "Menentukan ruang lingkup, fitur, estimasi waktu, dan biaya.",
-      },
-      {
-        number: "03",
-        title: "Pengembangan",
-        description: "Membangun solusi sesuai kesepakatan.",
-      },
-      {
-        number: "04",
-        title: "Review",
-        description: "Klien memeriksa hasil dan memberikan masukan sesuai ruang lingkup.",
-      },
-      {
-        number: "05",
-        title: "Deployment",
-        description: "Solusi dipublikasikan atau diserahkan sesuai kesepakatan.",
-      },
-      {
-        number: "06",
-        title: "Support",
-        description: "Memberikan dukungan sesuai ketentuan layanan yang telah disepakati.",
-      },
-    ] satisfies ProcessStep[],
+      { number: "01", title: "Konsultasi", description: "Memahami kebutuhan, tantangan, dan kondisi bisnis." },
+      { number: "02", title: "Perencanaan", description: "Menganalisis masalah dan menentukan pendekatan solusi." },
+      { number: "03", title: "Pengembangan", description: "Membangun solusi berdasarkan ruang lingkup yang disepakati." },
+      { number: "04", title: "Review", description: "Melakukan evaluasi dan penyesuaian bersama klien." },
+      { number: "05", title: "Deployment", description: "Menyiapkan solusi agar dapat digunakan." },
+      { number: "06", title: "Support", description: "Memberikan dukungan sesuai kesepakatan layanan." },
+    ],
+  },
+
+  insights: {
+    eyebrow: "BUSINESS INSIGHTS",
+    title: "Wawasan Digital untuk Bisnis yang Terus Bertumbuh.",
+    titleAccent: "Terus Bertumbuh",
+    description:
+      "Temukan ide, panduan, dan perspektif praktis untuk membantu bisnis Anda bekerja lebih terstruktur.",
+    emptyState: {
+      title: "Belum ada artikel yang dipublikasikan.",
+      description:
+        "Kami sedang menyiapkan tulisan yang benar-benar berguna untuk pemilik bisnis. Sementara itu, ceritakan tantangan Anda — kami bisa mendiskusikannya langsung.",
+      ctaLabel: "Diskusikan Kebutuhan Bisnis",
+    },
+    categories: [
+      "Business Management",
+      "Digital Transformation",
+      "Business Automation",
+      "Website & Digital Presence",
+      "Operational Efficiency",
+    ],
+    topics: [
+      "Kapan UMKM Membutuhkan Website?",
+      "Mengapa Pencatatan Pesanan Perlu Terstruktur?",
+      "Spreadsheet atau Aplikasi Custom: Mana yang Lebih Tepat?",
+      "Tanda Bisnis Membutuhkan Sistem Inventory",
+      "Cara Menyederhanakan Administrasi UMKM",
+      "Apakah Semua Bisnis Membutuhkan Aplikasi?",
+    ],
+    /** Kosong sampai artikel nyata tersedia. Tidak ada tanggal/artikel fiktif. */
+    articles: [] as InsightArticle[],
   },
 
   faq: {
-    title: "Pertanyaan yang Sering Diajukan",
-    description: "Informasi singkat tentang cara kerja dan layanan AToM.",
+    eyebrow: "FAQ",
+    title: "Pertanyaan yang Sering Diajukan.",
+    titleAccent: "Sering Diajukan",
+    description: "Jawaban jujur tentang layanan, proses, dan cara memulai kerja sama.",
     items: [
       {
-        question: "Apakah AToM hanya membuat website?",
+        question: "Apakah SOLVORA hanya melayani pembuatan website?",
         answer:
-          "Tidak. Selain website, AToM juga mengerjakan aplikasi khusus dan sistem otomasi. Rinciannya dapat dilihat pada bagian Layanan.",
+          "Tidak. Selain website, SOLVORA membantu sistem manajemen bisnis, otomatisasi proses, dan pengembangan sistem khusus sesuai kebutuhan.",
       },
       {
-        question: "Apakah AToM bisa membuat aplikasi khusus?",
+        question: "Apakah SOLVORA dapat membantu membuat sistem pengelolaan bisnis?",
         answer:
-          "Bisa. Aplikasi dirancang berdasarkan proses kerja dan kebutuhan klien. Ruang lingkup, fitur, dan estimasinya dibahas saat konsultasi.",
+          "Ya. Kami dapat membantu merancang sistem untuk pesanan, stok, pelaporan, dan operasional. Pendekatannya ditentukan setelah kebutuhan dan alur kerja bisnis dipahami.",
       },
       {
-        question: "Apakah saya bisa meminta fitur sesuai kebutuhan?",
+        question: "Bagaimana jika bisnis saya belum tahu solusi digital yang dibutuhkan?",
         answer:
-          "Bisa. Fitur dibahas dan disepakati pada tahap perencanaan agar sesuai dengan kebutuhan serta ruang lingkup proyek.",
+          "Itu hal yang wajar. Kami akan membantu mengidentifikasi masalah terlebih dahulu, lalu mendiskusikan pilihan solusi yang paling relevan — termasuk solusi sederhana bila itu yang paling tepat.",
       },
       {
-        question: "Berapa lama proses pengerjaan?",
+        question: "Apakah SOLVORA menerima proyek custom?",
+        answer:
+          "Ya. Sistem khusus dirancang berdasarkan proses kerja bisnis. Ruang lingkup, fitur, dan estimasi dibahas saat konsultasi.",
+      },
+      {
+        question: "Berapa lama proses pengerjaan proyek?",
         answer:
           "Waktu pengerjaan bergantung pada kompleksitas dan ruang lingkup. Estimasi diberikan setelah kebutuhan Anda dikaji.",
       },
       {
-        question: "Apakah tersedia konsultasi sebelum proyek dimulai?",
+        question: "Apakah biaya layanan dapat disesuaikan dengan kebutuhan?",
         answer:
-          "Ya. Konsultasi awal dapat dilakukan melalui WhatsApp untuk memahami kebutuhan dan menentukan langkah berikutnya.",
+          "Biaya mengikuti ruang lingkup yang disepakati. Kami tidak menetapkan harga tetap untuk layanan custom sebelum kebutuhan didiskusikan.",
       },
       {
-        question: "Apakah harga sudah termasuk domain?",
+        question: "Apakah tersedia layanan maintenance dan support?",
         answer:
-          "Untuk Paket Website UMKM, domain khusus belum dipastikan termasuk. Detail ini dikonfirmasi sebelum proyek dimulai.",
+          "Dukungan setelah peluncuran mengikuti kesepakatan layanan. Opsi dan cakupannya dapat ditanyakan saat konsultasi.",
       },
       {
-        question: "Bagaimana sistem pembayaran?",
+        question: "Bagaimana proses memulai kerja sama dengan SOLVORA?",
         answer:
-          "Mekanisme dan tahapan pembayaran dibahas saat konsultasi, lalu dituangkan dalam kesepakatan proyek.",
+          "Hubungi kami melalui WhatsApp atau isi form konsultasi. Ceritakan kondisi bisnis Anda, lalu kami akan mendiskusikan langkah berikutnya bersama.",
       },
-      {
-        question: "Apakah tersedia layanan pemeliharaan?",
-        answer:
-          "Dukungan setelah peluncuran mengikuti ketentuan layanan yang disepakati. Opsi dan cakupannya dapat ditanyakan saat konsultasi.",
-      },
-      {
-        question: "Bagaimana cara bergabung menjadi affiliate?",
-        answer:
-          "Gunakan tombol Gabung Program Affiliate untuk menyampaikan minat melalui WhatsApp. Tim AToM akan menjelaskan alur pendaftaran dan verifikasinya.",
-      },
-    ] satisfies FaqItem[],
+    ],
   },
 
   contactSection: {
-    title: "Siap Mengembangkan Ide Anda?",
-    titleAccent: "Ide Anda?",
+    eyebrow: "KONTAK & KONSULTASI",
+    title: "Siap Membuat Bisnis Anda Bekerja Lebih Terstruktur?",
+    titleAccent: "Lebih Terstruktur",
     description:
-      "Ceritakan kebutuhan Anda. Mari diskusikan solusi digital yang tepat bersama AToM.",
-    whatsappCta: "Hubungi via WhatsApp",
+      "Ceritakan tantangan bisnis Anda. Mari temukan solusi digital yang tepat untuk membantu bisnis Anda berkembang.",
+    whatsappCta: "Konsultasi via WhatsApp",
+    secondaryCta: "Isi Form Konsultasi",
     whatsappMessage:
-      "Halo AToM, saya ingin berkonsultasi tentang kebutuhan website, aplikasi, atau sistem otomasi. Boleh saya ceritakan kebutuhannya?",
-    formTitle: "Kirim ringkasan kebutuhan",
+      "Halo SOLVORA, saya ingin berkonsultasi tentang tantangan yang sedang dihadapi bisnis saya. Boleh saya ceritakan?",
+    formTitle: "Ceritakan Kebutuhan Bisnis Anda",
     formDescription:
-      "Form ini tidak menyimpan data di server. Pesan Anda akan disiapkan di WhatsApp agar bisa dikirim langsung.",
+      "Form ini tidak mengirim data ke server. Isian Anda dirangkum menjadi pesan WhatsApp agar bisa dikirim langsung.",
+    submitLabel: "Kirim Konsultasi",
+  },
+
+  consultation: {
+    needOptions: [
+      "Belum yakin / ingin diskusi",
+      "Pengelolaan pesanan dan pelanggan",
+      "Pengelolaan stok dan inventaris",
+      "Monitoring operasional bisnis",
+      "Otomatisasi pekerjaan berulang",
+      "Website dan kehadiran digital",
+      "Sistem khusus sesuai kebutuhan bisnis",
+    ],
+    note: "Boleh pilih 'Belum yakin' — konsultasi bisa dimulai dari masalahnya dulu.",
   },
 
   footer: {
     description:
-      "Penyedia solusi digital untuk website, aplikasi khusus, dan sistem otomasi sesuai kebutuhan nyata.",
+      "Partner solusi digital untuk UMKM dan bisnis yang sedang berkembang. Kami bantu menyederhanakan operasional, administrasi, dan alur kerja lewat teknologi yang sesuai kebutuhan.",
+    socialNote: "Akun sosial resmi belum dikonfigurasi.",
   },
 } as const;
+
+/** New SOLVORA content wins; legacy keys stay available for untouched components. */
+export const siteConfig = { ...legacy, ...solvora };
 
 export const whatsappConfigured = siteConfig.contact.whatsappNumber.trim().length > 0;

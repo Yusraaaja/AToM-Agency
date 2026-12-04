@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #111310;
-  --color-ink-soft: #20221f;
-  --color-surface: #20221f;
-  --color-line: #34372f;
-  --color-accent: #c6f432;
-  --color-accent-alt: #c6f432;
-  --color-copy: #f6f7f2;
-  --color-muted: #a8ac9f;
-  --color-success: #c6f432;
-  --color-paper: #f6f7f2;
+  /* Sistem warna SOLVORA */
+  --color-ink: #101412;
+  --color-ink-soft: #181e1a;
+  --color-surface: #303b35;
+  --color-line: #39453e;
+  --color-accent: #a3e635;
+  --color-accent-alt: #8bcf1f;
+  --color-copy: #f5f5f0;
+  --color-muted: #8b9290;
+  --color-success: #a3e635;
+  --color-paper: #f5f5f0;
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: var(--font-space-grotesk), "Arial Narrow", ui-sans-serif,
-    system-ui, sans-serif;
+  --font-display: var(--font-display-manrope), var(--font-manrope),
+    ui-sans-serif, system-ui, sans-serif;
   --font-editorial: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
     "Liberation Mono", monospace;
@@ -32,19 +33,19 @@ html {
 }
 
 body {
-  background-color: #111310;
-  color: #f6f7f2;
+  background-color: #101412;
+  color: #f5f5f0;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #c6f432;
-  color: #111310;
+  background: #a3e635;
+  color: #101412;
 }
 
 :focus-visible {
-  outline: 2px solid #c6f432;
+  outline: 2px solid #a3e635;
   outline-offset: 3px;
 }
 
@@ -63,8 +64,8 @@ body {
 
 .grid-backdrop {
   background-image:
-    linear-gradient(to right, rgba(246, 247, 242, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(246, 247, 242, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 245, 240, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 245, 240, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: linear-gradient(to bottom, black, transparent 82%);
   -webkit-mask-image: linear-gradient(to bottom, black, transparent 82%);
@@ -81,6 +82,12 @@ body {
   transition:
     opacity 600ms ease,
     transform 600ms ease;
+}
+
+/* Permukaan terang untuk bagian premium dengan teks gelap. */
+.surface-light {
+  background-color: #f5f5f0;
+  color: #101412;
 }
 
 @media (prefers-reduced-motion: reduce) {

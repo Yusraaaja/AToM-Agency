@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { EditorialTitle } from "@/components/EditorialTitle";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { Reveal } from "@/components/Reveal";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/icons";
 
@@ -25,13 +25,14 @@ export function Affiliate() {
             <p className="mt-6 max-w-md text-base leading-relaxed text-paper/60">
               {affiliate.description}
             </p>
-            <a
-              href={buildWhatsAppUrl(affiliate.whatsappMessage)}
+            <WhatsAppLink
+              message={affiliate.whatsappMessage}
+              context="affiliate"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-paper"
             >
               {affiliate.cta}
               <ArrowUpRightIcon className="h-4 w-4" />
-            </a>
+            </WhatsAppLink>
           </div>
 
           <div>

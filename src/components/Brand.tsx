@@ -5,26 +5,38 @@ import { siteConfig } from "@/config/site";
 interface BrandProps {
   className?: string;
   onClick?: () => void;
+  variant?: "nav" | "footer" | "light";
 }
 
 /**
- * Identitas AToM berupa aset SVG: huruf A geometris dilingkari orbit.
- * Aset dibuat ulang dari arah brief dan belum merupakan logo final yang disetujui.
+ * Memakai aset logo resmi SOLVORA yang sudah diperbarui (background transparan).
+ * Ukuran intrinsik per aset dijaga agar rasio tidak berubah.
  */
-export function Brand({ className = "", onClick }: BrandProps) {
+const dimensions = {
+  nav: { src: siteConfig.brand.logo.main, width: 1050, height: 290, display: 38 },
+  footer: { src: siteConfig.brand.logo.full, width: 1050, height: 290, display: 46 },
+  light: { src: siteConfig.brand.logo.light, width: 630, height: 215, display: 38 },
+} as const;
+
+export function Brand({ className = "", onClick, variant = "nav" }: BrandProps) {
+  const asset = dimensions[variant];
+  const width = Math.round((asset.display * asset.width) / asset.height);
+
   return (
     <Link
-      href="#beranda"
+      href="/"
       onClick={onClick}
+      aria-label={`${siteConfig.brand.name} — ke beranda`}
       className={`inline-flex shrink-0 items-center rounded-sm ${className}`}
     >
       <Image
-        src={siteConfig.brand.logo.main}
-        alt={`${siteConfig.brand.name} — ke beranda`}
-        width={123}
-        height={40}
-        unoptimized
-        className="h-10 w-auto max-w-none"
+        src={asset.src}
+        alt={siteConfig.brand.name}
+        width={width}
+        height={asset.display}
+        priority
+        className="h-auto w-auto max-w-none"
+        style={{ height: asset.display }}
       />
     </Link>
   );

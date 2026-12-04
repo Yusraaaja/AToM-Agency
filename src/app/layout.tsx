@@ -6,22 +6,26 @@ import { BackToTop } from "@/components/BackToTop";
 import { bodyFont, displayFont, editorialFont } from "@/fonts";
 import "./globals.css";
 
-const title = "AToM — Website, Aplikasi, dan Solusi Otomasi Digital";
+const title = "SOLVORA — Digital Business Solutions";
 const description =
-  "AToM membantu UMKM, bisnis, dan organisasi membangun website, aplikasi khusus, serta sistem otomasi sesuai kebutuhan.";
+  "SOLVORA membantu UMKM dan bisnis yang sedang berkembang menyelesaikan masalah operasional, administrasi, dan alur kerja melalui solusi digital yang praktis, terukur, dan sesuai kebutuhan bisnis.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title,
+  title: {
+    default: title,
+    template: "%s | SOLVORA",
+  },
   description,
   applicationName: siteConfig.brand.name,
   keywords: [
-    "AToM",
-    "website UMKM",
-    "pengembangan website",
-    "aplikasi khusus",
-    "otomasi digital",
-    "sistem informasi",
+    "jasa pembuatan sistem informasi",
+    "jasa pembuatan website bisnis",
+    "sistem manajemen bisnis",
+    "business automation",
+    "digital solutions for UMKM",
+    "custom business application",
+    "solusi digital UMKM",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -41,9 +45,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111310",
+  themeColor: "#101412",
   width: "device-width",
   initialScale: 1,
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.brand.name,
+  alternateName: siteConfig.brand.fullName,
+  description: siteConfig.brand.description,
+  url: siteConfig.siteUrl,
+  slogan: siteConfig.brand.tagline,
+  knowsAbout: [
+    "Business Management",
+    "Business Process Automation",
+    "Digital Presence",
+    "Custom Business Systems",
+  ],
 };
 
 export default function RootLayout({
@@ -55,6 +75,10 @@ export default function RootLayout({
       className={`${bodyFont.variable} ${displayFont.variable} ${editorialFont.variable}`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"

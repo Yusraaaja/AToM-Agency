@@ -1,11 +1,12 @@
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { Portfolio } from "@/components/Portfolio";
-import { UmkmOffer } from "@/components/UmkmOffer";
-import { CustomDevelopment } from "@/components/CustomDevelopment";
-import { Affiliate } from "@/components/Affiliate";
+import { PricingSection } from "@/components/PricingSection";
+import { BusinessNeedsSection } from "@/components/BusinessNeedsSection";
+import { PartnershipSection } from "@/components/PartnershipSection";
 import { WorkProcess } from "@/components/WorkProcess";
-import { Faq } from "@/components/Faq";
+import { InsightsSection } from "@/components/InsightsSection";
+import { FaqSection } from "@/components/FaqSection";
 import { Contact } from "@/components/Contact";
 
 export default function HomePage() {
@@ -14,11 +15,12 @@ export default function HomePage() {
       <Hero />
       <Services />
       <Portfolio />
-      <UmkmOffer />
-      <CustomDevelopment />
-      <Affiliate />
+      <PricingSection />
+      <BusinessNeedsSection />
+      <PartnershipSection />
       <WorkProcess />
-      <Faq />
+      <InsightsSection />
+      <FaqSection />
       <Contact />
     </>
   );

@@ -1,87 +1,104 @@
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { Section } from "@/components/Section";
 import { EditorialTitle } from "@/components/EditorialTitle";
-import { Reveal } from "@/components/Reveal";
-import { ArrowUpRightIcon, ServiceIcon } from "@/components/icons";
+import { ServiceIcon, ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 
 export function Services() {
-  const { services } = siteConfig;
+  const { solutions } = siteConfig;
 
   return (
-    <section
-      id="layanan"
-      className="scroll-mt-24 border-t border-line/70 bg-ink py-24 sm:py-28 lg:py-32"
+    <Section
+      id="solutions"
+      eyebrow={solutions.eyebrow}
+      title={
+        <EditorialTitle title={solutions.title} accent={solutions.titleAccent} />
+      }
+      description={solutions.description}
+      animate={false}
     >
-      <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-5 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-              <span className="h-px w-8 bg-accent" aria-hidden="true" />
-              Layanan
-            </p>
-            <h2 className="font-display text-4xl font-bold leading-[1.02] tracking-[-0.05em] text-copy sm:text-5xl lg:text-[3.6rem]">
-              <EditorialTitle title={services.title} accent={services.titleAccent} />
-            </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-paper/60">
-              {services.description}
-            </p>
-            <div className="mt-8 h-px w-24 bg-accent" aria-hidden="true" />
-          </div>
+      <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        {solutions.items.map((item, index) => {
+          const featured = index === 0;
 
-          <div className="space-y-4">
-            {services.items.map((service, index) => (
-              <Reveal key={service.id} delay={index * 70}>
-                <article className="group relative overflow-hidden rounded-2xl border border-line bg-ink-soft p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 sm:p-8">
-                  <span
-                    className="pointer-events-none absolute -right-2 -top-6 font-display text-[7rem] font-bold leading-none text-paper/[0.045] sm:text-[9rem]"
-                    aria-hidden="true"
-                  >
-                    {service.number}
+          return (
+            <article
+              key={item.id}
+              id={item.id}
+              className={`group relative flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-line bg-ink-soft transition-colors hover:border-accent/60 ${
+                featured ? "lg:col-span-2 lg:flex-row lg:gap-10 lg:p-9" : "p-6 sm:p-7"
+              }`}
+            >
+              {featured ? (
+                <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border-[28px] border-accent/5" aria-hidden="true" />
+              ) : null}
+
+              <div className={featured ? "relative lg:max-w-sm" : "relative"}>
+                <div className="flex items-start justify-between gap-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-surface/50 text-accent">
+                    <ServiceIcon name={item.icon} className="h-5 w-5" />
                   </span>
+                  <span className="font-mono text-xs font-semibold tracking-[0.18em] text-paper/30">
+                    {item.number}
+                  </span>
+                </div>
 
-                  <div className="relative flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-accent/40 bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-ink">
-                      <ServiceIcon name={service.icon} className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/60">
-                        {service.number} / Layanan
-                      </p>
-                      <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-copy sm:text-3xl">
-                        {service.title}
-                      </h3>
-                    </div>
-                  </div>
+                <h3
+                  className={`mt-6 font-display font-bold leading-tight tracking-[-0.035em] text-copy ${
+                    featured ? "text-2xl sm:text-3xl lg:text-[2rem]" : "text-2xl"
+                  }`}
+                >
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-paper/60">{item.description}</p>
 
-                  <p className="relative mt-5 max-w-xl text-sm leading-relaxed text-paper/60">
-                    {service.description}
-                  </p>
+                <Link
+                  href={`/solutions#${item.id}`}
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-accent transition-colors hover:text-paper"
+                >
+                  {solutions.ctaLabel}
+                  <ArrowUpRightIcon className="h-4 w-4" />
+                </Link>
+              </div>
 
-                  <ul className="relative mt-6 grid gap-x-6 gap-y-2 border-t border-line pt-5 sm:grid-cols-2">
-                    {service.examples.map((example) => (
-                      <li
-                        key={example}
-                        className="flex items-start gap-2.5 text-sm text-paper/75"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" aria-hidden="true" />
-                        {example}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <a
-                    href={buildWhatsAppUrl(service.consultationMessage)}
-                    className="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-accent transition-colors hover:text-paper"
-                  >
-                    Konsultasi layanan ini
-                    <ArrowUpRightIcon className="h-4 w-4" />
-                  </a>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+              <div
+                className={`relative mt-6 border-t border-line pt-5 ${
+                  featured ? "lg:mt-0 lg:flex-1 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0" : ""
+                }`}
+              >
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+                  Contoh solusi
+                </p>
+                <ul
+                  className={`mt-4 grid gap-2.5 ${
+                    featured ? "sm:grid-cols-2" : "sm:grid-cols-1"
+                  }`}
+                >
+                  {item.examples.map((example) => (
+                    <li key={example} className="flex items-start gap-2 text-sm leading-relaxed text-paper/70">
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                      {example}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
       </div>
-    </section>
+
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-line bg-surface/20 p-6">
+        <p className="max-w-xl text-sm leading-relaxed text-paper/65">
+          Tidak ada solusi yang dipaksakan. Kami mulai dari masalah Anda, lalu menentukan pendekatan yang paling sesuai dengan skala bisnis.
+        </p>
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 rounded-full border border-accent px-5 py-3 text-sm font-bold text-accent transition-colors hover:bg-accent hover:text-ink"
+        >
+          Temukan Solusi yang Tepat
+          <ArrowRightIcon className="h-4 w-4" />
+        </Link>
+      </div>
+    </Section>
   );
 }

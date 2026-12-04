@@ -1,6 +1,6 @@
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { EditorialTitle } from "@/components/EditorialTitle";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { Reveal } from "@/components/Reveal";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/icons";
 
@@ -74,13 +74,14 @@ export function UmkmOffer() {
                 ))}
               </ul>
 
-              <a
-                href={buildWhatsAppUrl(umkmOffer.whatsappMessage)}
+              <WhatsAppLink
+                message={umkmOffer.whatsappMessage}
+                context="umkm_offer"
                 className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-paper"
               >
                 {umkmOffer.cta}
                 <ArrowUpRightIcon className="h-4 w-4" />
-              </a>
+              </WhatsAppLink>
             </div>
           </Reveal>
         </div>

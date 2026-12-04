@@ -1,7 +1,7 @@
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/icons";
 
 export function CustomDevelopment() {
@@ -39,13 +39,14 @@ export function CustomDevelopment() {
                 {customDevelopment.note}
               </p>
             </div>
-            <a
-              href={buildWhatsAppUrl(customDevelopment.whatsappMessage)}
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-md border border-accent/50 bg-accent/10 px-5 py-3.5 text-sm font-semibold text-accent transition-colors hover:bg-accent/20 sm:w-auto"
+            <WhatsAppLink
+              message={customDevelopment.whatsappMessage}
+              context="custom_development"
+              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-5 py-3.5 text-sm font-bold text-accent transition-colors hover:bg-accent/20 sm:w-auto"
             >
               {customDevelopment.cta}
               <ArrowUpRightIcon className="h-4 w-4" />
-            </a>
+            </WhatsAppLink>
           </div>
         </Reveal>
       </div>

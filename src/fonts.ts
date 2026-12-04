@@ -1,15 +1,19 @@
-import { Manrope, Playfair_Display, Space_Grotesk } from "next/font/google";
+import { Manrope, Playfair_Display } from "next/font/google";
 
-/** Tiga karakter tipografi: body, display, dan aksen editorial italic. */
+/**
+ * Manrope untuk seluruh UI (body, navigasi, button, label).
+ * Playfair Display italic hanya untuk aksen editorial pada headline.
+ * Keduanya memakai `display: swap` untuk menghindari layout shift.
+ */
 export const bodyFont = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
   display: "swap",
 });
 
-export const displayFont = Space_Grotesk({
+export const displayFont = Manrope({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-display-manrope",
   display: "swap",
 });
 
