@@ -26,7 +26,9 @@ export function Services() {
               key={item.id}
               id={item.id}
               className={`group relative flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-line bg-ink-soft transition-colors hover:border-accent/60 ${
-                featured ? "lg:col-span-2 lg:flex-row lg:gap-10 lg:p-9" : "p-6 sm:p-7"
+                featured
+                  ? "p-6 sm:p-7 lg:col-span-2 lg:flex-row lg:gap-10 lg:p-9"
+                  : "p-6 sm:p-7"
               }`}
             >
               {featured ? (
