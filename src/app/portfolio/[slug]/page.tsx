@@ -66,7 +66,7 @@ export default async function CaseStudyPage({
 
       <section className="border-b border-line/70 bg-ink py-20 sm:py-24">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
-          <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-ink-soft p-3">
+          <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-ink-soft p-4 sm:p-6">
             <PortfolioVisual variant={item.visual} name={item.name} />
           </div>
 
@@ -102,10 +102,22 @@ export default async function CaseStudyPage({
               </p>
             </div>
 
+            {item.demoUrl ? (
+              <a
+                href={item.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 mr-3 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-paper"
+              >
+                {item.demoLabel ?? "Lihat Project"}
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </a>
+            ) : null}
+
             <WhatsAppLink
               message={item.discussionMessage}
               context={`case_study:${item.id}`}
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-ink transition-colors hover:bg-paper"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-paper/25 px-6 py-3.5 text-sm font-bold text-copy transition-colors hover:border-accent hover:text-accent"
             >
               Diskusikan Solusi Serupa
               <ArrowUpRightIcon className="h-4 w-4" />

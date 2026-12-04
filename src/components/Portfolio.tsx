@@ -19,7 +19,7 @@ const statusStyles: Record<CaseStudyStatus, string> = {
 
 function Visual({ item }: { item: CaseStudy }) {
   return (
-    <div className="relative aspect-[16/9] h-full w-full overflow-hidden border-b border-line bg-ink p-3">
+    <div className="relative aspect-[16/9] h-full w-full overflow-hidden border-b border-line bg-ink p-4 sm:p-5">
       {item.image ? (
         <Image
           src={item.image}
@@ -60,7 +60,7 @@ export function CaseStudyCard({
         <Visual item={item} />
       </Link>
 
-      <div className={`flex flex-1 flex-col p-6 ${featured ? "lg:p-9" : ""}`}>
+      <div className={`flex flex-1 flex-col p-6 sm:p-8 ${featured ? "lg:p-9" : ""}`}>
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-paper/60">
             {item.category}
@@ -68,6 +68,12 @@ export function CaseStudyCard({
           <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide ${statusStyles[item.status]}`}>
             {item.status}
           </span>
+          {item.demoUrl ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-ink">
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
+              Live demo
+            </span>
+          ) : null}
         </div>
 
         <h3 className={`mt-5 font-display font-bold tracking-tight text-copy ${featured ? "text-3xl" : "text-2xl"}`}>
@@ -105,6 +111,18 @@ export function CaseStudyCard({
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          {item.demoUrl ? (
+            <a
+              href={item.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("portfolio_interaction", { action: "demo_open", project: item.id })}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-paper"
+            >
+              {item.demoLabel ?? "Lihat Project"}
+              <ArrowUpRightIcon className="h-4 w-4" />
+            </a>
+          ) : null}
           <button
             type="button"
             onClick={() => {

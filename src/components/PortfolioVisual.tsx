@@ -31,7 +31,7 @@ export function PortfolioVisual({
         <span className="ml-2 truncate font-mono text-[9px] text-muted">{labels[variant]}</span>
       </div>
 
-      <div className="grid grid-cols-[58px_1fr] min-h-[190px] sm:grid-cols-[76px_1fr]">
+      <div className="grid grid-cols-[50px_1fr] min-h-[150px] sm:grid-cols-[76px_1fr] sm:min-h-[190px]">
         <div className="border-r border-line/60 bg-ink/40 p-2.5">
           <div className={`mb-4 h-4 w-4 rounded ${accents[variant]} opacity-70`} />
           {[1, 2, 3, 4].map((item) => (

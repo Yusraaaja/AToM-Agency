@@ -47,6 +47,9 @@ export type CaseStudy = {
   name: string;
   category: string;
   summary: string;
+  /** Demo/public URL hanya diisi untuk proyek yang benar-benar sudah live. */
+  demoUrl?: string;
+  demoLabel?: string;
   /** Elemen antarmuka yang ditampilkan pada kartu — bukan klaim hasil. */
   showcase: string[];
   problem: string;
@@ -124,10 +127,10 @@ const solvora = {
   },
 
   contact: {
-    /** Nomor dari commit origin/main 4b24a11 (Update default WhatsApp number). */
-    whatsappNumber: "6288270801832",
+    /** Nomor WhatsApp bisnis terbaru (dari pemilik): 089679480637. */
+    whatsappNumber: "6289679480637",
     email: "",
-    instagram: "",
+    instagram: "solvoraidc",
     domain: "",
   },
 
@@ -247,6 +250,9 @@ const solvora = {
         category: "Business Management / Order Management",
         summary:
           "Sistem pengelolaan pesanan apparel yang membantu menyusun informasi pesanan, ukuran, pembayaran, dan proses produksi dalam satu alur kerja yang lebih terstruktur.",
+        demoUrl:
+          "https://script.google.com/macros/s/AKfycbylP8ELU2Yrb5WoP868SwopBkHwWaaf-VMAu17j3O5UxT_XAiF_MKEzpy4OEYUeAtCm/exec",
+        demoLabel: "Lihat Project",
         showcase: ["Order management interface", "Data ukuran & pesanan", "Status pembayaran", "Informasi produksi"],
         problem:
           "Informasi pesanan, ukuran, pembayaran, dan produksi perlu disusun dalam satu alur agar lebih mudah dipantau.",
@@ -547,7 +553,7 @@ const solvora = {
   footer: {
     description:
       "Partner solusi digital untuk UMKM dan bisnis yang sedang berkembang. Kami bantu menyederhanakan operasional, administrasi, dan alur kerja lewat teknologi yang sesuai kebutuhan.",
-    socialNote: "Akun sosial resmi belum dikonfigurasi.",
+    socialNote: "Ikuti wawasan dan pembaruan SOLVORA.",
   },
 } as const;
 

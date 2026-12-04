@@ -65,6 +65,7 @@ Perubahan material dibatasi pada konten/UI; tidak ada backend, database, atau de
   - `public/brand/solvora-icon.png` / `solvora-icon-light.png` — icon-only.
   - `src/app/icon.png` — favicon resmi.
 - Logo SVG hasil rekonstruksi pada iterasi sebelumnya **dihapus** agar tidak ada identitas palsu yang dipakai.
+- **Live demo:** MF SPORT APPAREL memakai Google Apps Script resmi dari pemilik (`script.google.com/.../exec`) dengan tombol "Lihat Project" + badge "Live demo" di kartu dan halaman detail. Proyek lain sengaja tidak diberi tautan demo karena belum di-deploy.
 - **4 Des 2026:** seluruh file di `public/brand/` diganti dengan versi baru ber-latar transparan (alpha 0–255). Navbar memakai `solvora-logo.png`, footer `solvora-logo-full.png`, ikon hero `solvora-icon.png`, favicon `src/app/icon.png` (identik dengan `solvora-icon.png`). Rasio `solvora-logo-light.png` (630×215) dicatat terpisah di `Brand.tsx` agar tidak distortion saat dipakai di section terang.
 - Tidak ada mockup Instagram dengan followers/post/verification fiktif.
 
@@ -97,7 +98,7 @@ Perubahan material dibatasi pada konten/UI; tidak ada backend, database, atau de
 
 ## 8. Hal yang Masih Belum Selesai
 
-1. **Nomor WhatsApp sudah terisi** (`6288270801832`) dari commit remote `4b24a11` dan kini dipakai sebagai konfigurasi aktif di `src/config/site.ts`. Email, Instagram, dan domain masih kosong; isi bila tersedia dan set `NEXT_PUBLIC_SITE_URL` di Vercel sebelum produksi.
+1. **Nomor WhatsApp terbaru `6289679480637`** (dari `089679480637`) dipakai di `src/config/site.ts` dan fallback `src/lib/whatsapp.ts`. **Instagram `@solvoraidc`** sudah ditampilkan di Contact & Footer. Email dan domain masih kosong; isi bila tersedia dan set `NEXT_PUBLIC_SITE_URL` di Vercel sebelum produksi.
 2. Belum ada screenshot asli proyek; portfolio memakai ilustrasi mockup representatif berlabel.
 3. Status MF SPORT APPAREL = Prototype; AToM PRiSMA = Internal Use; AToM SiNERGi = In Development — perlu konfirmasi pemilik sebelum diubah.
 4. Insights sengaja empty state; belum ada artikel nyata.
@@ -126,4 +127,4 @@ npm run start -- -p 3100         # http://localhost:3100
 
 Preview saat ini berjalan di **http://localhost:3100** (jaringan: `http://192.168.100.10:3100`).
 
-Deployment: Vercel tetap seperti semula. **Jangan deploy production sebelum:** (1) mengisi email/Instagram/domain & `NEXT_PUBLIC_SITE_URL`, (2) konfirmasi status/screenshot portfolio, (3) menjalankan lint/typecheck/build, dan (4) mendapat persetujuan eksplisit. Nomor WhatsApp sudah aktif dari commit remote `4b24a11`.
+Deployment: Vercel tetap seperti semula. **Jangan deploy production sebelum:** (1) mengisi email/Instagram/domain & `NEXT_PUBLIC_SITE_URL`, (2) konfirmasi status/screenshot portfolio, (3) menjalankan lint/typecheck/build, dan (4) mendapat persetujuan eksplisit. Nomor WhatsApp terbaru sudah aktif dan Instagram `@solvoraidc` sudah terpasang.

@@ -2,10 +2,13 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Brand } from "@/components/Brand";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { ArrowUpRightIcon } from "@/components/icons";
+import { ArrowUpRightIcon, InstagramIcon } from "@/components/icons";
 
 export function Footer() {
-  const { brand, footer, navigation, solutions, contactSection } = siteConfig;
+  const { brand, footer, navigation, solutions, contactSection, contact } = siteConfig;
+  const instagramUrl = contact.instagram
+    ? `https://instagram.com/${contact.instagram.replace(/^@/, "")}`
+    : "";
 
   return (
     <footer className="border-t border-line bg-ink py-14 sm:py-16 lg:py-20">
@@ -82,13 +85,29 @@ export function Footer() {
               Social media
             </h2>
             <p className="mt-3 text-xs leading-relaxed text-paper/50">{footer.socialNote}</p>
-            <WhatsAppLink
-              message={contactSection.whatsappMessage}
-              context="footer_social"
-              className="mt-3 inline-block text-xs font-bold text-accent hover:text-paper"
-            >
-              WhatsApp resmi SOLVORA
-            </WhatsAppLink>
+            <ul className="mt-3 space-y-2">
+              {instagramUrl ? (
+                <li>
+                  <a
+                    href={instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-accent hover:text-paper"
+                  >
+                    <InstagramIcon className="h-3.5 w-3.5" />@{contact.instagram}
+                  </a>
+                </li>
+              ) : null}
+              <li>
+                <WhatsAppLink
+                  message={contactSection.whatsappMessage}
+                  context="footer_social"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-accent hover:text-paper"
+                >
+                  WhatsApp resmi SOLVORA
+                </WhatsAppLink>
+              </li>
+            </ul>
           </div>
         </div>
 

@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 import { AbstractShapes } from "@/components/AbstractShapes";
 import { EditorialTitle } from "@/components/EditorialTitle";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { ArrowUpRightIcon, MessageIcon } from "@/components/icons";
+import { ArrowUpRightIcon, InstagramIcon, MessageIcon } from "@/components/icons";
 
 interface FormErrors {
   name?: string;
@@ -20,7 +20,10 @@ const inputClass =
 const labelClass = "mb-2 block text-sm font-medium text-copy";
 
 export function Contact() {
-  const { contactSection, consultation, businessNeeds } = siteConfig;
+  const { contactSection, consultation, businessNeeds, contact: contactInfo } = siteConfig;
+  const instagramUrl = contactInfo.instagram
+    ? `https://instagram.com/${contactInfo.instagram.replace(/^@/, "")}`
+    : "";
   const [name, setName] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [contact, setContact] = useState("");
@@ -121,6 +124,19 @@ export function Contact() {
                 {contactSection.secondaryCta}
               </a>
             </div>
+
+            {instagramUrl ? (
+              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-paper/60 transition-colors hover:text-accent"
+                >
+                  <InstagramIcon className="h-4 w-4" />@{contactInfo.instagram}
+                </a>
+              </div>
+            ) : null}
 
             {!whatsappConfigured ? (
               <p className="mt-6 max-w-md font-mono text-[10px] leading-relaxed text-paper/60">
