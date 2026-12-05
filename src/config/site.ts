@@ -72,13 +72,27 @@ export type BusinessNeed = {
   whatsappMessage: string;
 };
 
+export type InsightContentBlock = {
+  heading?: string;
+  paragraphs?: string[];
+  list?: string[];
+};
+
 export type InsightArticle = {
   slug: string;
   title: string;
   category: string;
-  date: string;
   excerpt: string;
-  body?: string;
+  introduction: string[];
+  content: InsightContentBlock[];
+  /** Cover ilustratif ringan berbasis CSS — bukan gambar artikel nyata. */
+  visual: "website" | "orders" | "system" | "inventory" | "automation" | "strategy";
+  /** URL carousel spesifik; kosongkan bila belum tayang, fallback ke profil. */
+  instagramUrl?: string;
+  relatedSlugs: string[];
+  seoTitle: string;
+  seoDescription: string;
+  status: "published" | "draft";
 };
 
 const solvora = {
@@ -446,30 +460,337 @@ const solvora = {
     title: "Wawasan Digital untuk Bisnis yang Terus Bertumbuh.",
     titleAccent: "Terus Bertumbuh",
     description:
-      "Temukan ide, panduan, dan perspektif praktis untuk membantu bisnis Anda bekerja lebih terstruktur.",
+      "Temukan perspektif, panduan, dan solusi praktis untuk membantu bisnis bekerja lebih terstruktur, efisien, dan siap berkembang.",
+    /** Fallback resmi bila URL carousel artikel belum tersedia. */
+    instagramUrl: "https://www.instagram.com/solvoraidc/",
     emptyState: {
-      title: "Belum ada artikel yang dipublikasikan.",
-      description:
-        "Kami sedang menyiapkan tulisan yang benar-benar berguna untuk pemilik bisnis. Sementara itu, ceritakan tantangan Anda — kami bisa mendiskusikannya langsung.",
-      ctaLabel: "Diskusikan Kebutuhan Bisnis",
+      eyebrow: "SOLVORA INSIGHTS",
+      title: "Belajar dari Masalah, Bukan dari Teknologi.",
+      description: [
+        "Setiap artikel di sini berangkat dari pertanyaan yang sering muncul di lapangan: mengapa pesanan terlewat, mengapa stok sulit dipantau, dan kapan teknologi benar-benar membantu.",
+        "Kami menuliskannya dengan bahasa pemilik bisnis, bukan bahasa teknologi. Tujuannya agar Anda bisa mengambil keputusan yang lebih tenang.",
+      ],
+      cta: {
+        headline: "Punya Tantangan dalam Mengelola Bisnis?",
+        description:
+          "Ceritakan kebutuhan dan tantangan bisnis Anda. Kami akan membantu mengidentifikasi pendekatan teknologi yang paling sesuai.",
+        label: "Konsultasikan Kebutuhan Anda",
+      },
     },
     categories: [
       "Business Management",
       "Digital Transformation",
       "Business Automation",
-      "Website & Digital Presence",
-      "Operational Efficiency",
+      "Business Systems",
+      "Business Growth",
     ],
-    topics: [
-      "Kapan UMKM Membutuhkan Website?",
-      "Mengapa Pencatatan Pesanan Perlu Terstruktur?",
-      "Spreadsheet atau Aplikasi Custom: Mana yang Lebih Tepat?",
-      "Tanda Bisnis Membutuhkan Sistem Inventory",
-      "Cara Menyederhanakan Administrasi UMKM",
-      "Apakah Semua Bisnis Membutuhkan Aplikasi?",
-    ],
-    /** Kosong sampai artikel nyata tersedia. Tidak ada tanggal/artikel fiktif. */
-    articles: [] as InsightArticle[],
+    /**
+     * Knowledge hub statis. Tambah artikel baru cukup dengan menambah objek;
+     * `status: draft` menyembunyikannya dari listing, detail, dan sitemap.
+     * Tidak ada tanggal/author fiktif dan tidak ada URL carousel rekaan.
+     */
+    articles: [
+      {
+        slug: "kapan-umkm-perlu-website",
+        title: "Kapan Bisnis UMKM Perlu Memiliki Website?",
+        category: "Digital Presence",
+        excerpt:
+          "Calon pelanggan sering mencari informasi sebelum menghubungi bisnis. Kami bahas tanda-tanda sederhana bahwa Anda sudah perlu website, bukan hanya media sosial.",
+        introduction: [
+          "Tidak setiap bisnis harus langsung memiliki website. Toko yang baru berdiri dan masih melayani pelanggan tetap bisa berjalan dengan media sosial dan WhatsApp.",
+          "Namun, ada titik ketika informasi yang tersebar mulai menyulitkan calon pelanggan. Di titik itulah website menjadi alat yang membantu, bukan sekadar pelengkap.",
+        ],
+        visual: "website",
+        relatedSlugs: ["apakah-semua-bisnis-perlu-aplikasi", "menyederhanakan-administrasi-umkm"],
+        seoTitle: "Kapan UMKM Perlu Website? | SOLVORA Insights",
+        seoDescription:
+          "Tanda-tanda bisnis UMKM sudah membutuhkan website profesional: informasi sulit ditemukan, pertanyaan berulang, dan kanal digital yang belum terpusat.",
+        status: "published",
+        content: [
+          {
+            heading: "Tanda yang paling sering muncul",
+            paragraphs: [
+              "Perhatikan pertanyaan yang berulang. Jika calon pelanggan terus bertanya soal harga, ukuran, jam buka, lokasi, atau cara pemesanan, berarti informasi dasar belum mudah diakses.",
+              "Tanda lain adalah informasi yang terbagi di banyak tempat: katalog di media sosial, alamat di chat, dan daftar harga di foto yang harus dikirim ulang. Calon pelanggan tidak selalu punya waktu untuk merangkainya sendiri.",
+            ],
+            list: [
+              "Informasi produk baru tersedia setelah pelanggan bertanya.",
+              "Calon pelanggan sulit menemukan lokasi, jam operasional, atau kontak.",
+              "Media sosial penuh, tetapi informasi penting mudah terdorong ke bawah.",
+            ],
+          },
+          {
+            heading: "Website bukan pengganti media sosial",
+            paragraphs: [
+              "Media sosial sangat baik untuk menjangkau orang dan membangun kedekatan. Website berperan berbeda: menjadi tempat tetap yang Anda kendalikan, tempat informasi disusun rapi, dan tempat pengunjung mengambil langkah berikutnya.",
+              "Keduanya bisa saling melengkapi. Media sosial mengarahkan orang, website menjelaskan bisnis secara lengkap dan konsisten.",
+            ],
+          },
+          {
+            heading: "Mulai dari yang benar-benar dibutuhkan",
+            paragraphs: [
+              "Website pertama tidak perlu kompleks. Satu halaman yang memuat penjelasan bisnis, produk atau layanan, lokasi, dan tombol WhatsApp sudah bisa membantu banyak UMKM.",
+              "Fitur tambahan bisa menyusul saat kebutuhan terbukti. Menyusun struktur yang jelas sejak awal lebih penting daripada menumpuk fitur yang belum terpakai.",
+            ],
+          },
+          {
+            heading: "Kesimpulan",
+            paragraphs: [
+              "Bisnis membutuhkan website ketika informasi mulai sulit ditemukan dan pertanyaan yang sama terus berulang. SOLVORA biasanya memulai dari pemetaan informasi yang Anda miliki, lalu menentukan apakah website adalah langkah yang paling tepat — atau justru solusi lain yang lebih sederhana.",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "pencatatan-pesanan-terstruktur",
+        title: "Pesanan Semakin Banyak, Mengapa Pencatatannya Harus Lebih Terstruktur?",
+        category: "Business Management",
+        excerpt:
+          "Catatan yang tersebar di chat mudah terlewat saat pesanan meningkat. Kami bahas cara menyusun alur pencatatan agar status pesanan tetap jelas.",
+        introduction: [
+          "Saat jumlah pesanan masih sedikit, mencatat di chat atau kertas terasa cepat. Masalah muncul ketika pesanan datang dari beberapa kanal dan statusnya berubah-ubah.",
+          "Pencatatan yang rapi bukan soal tampilan yang rumit. Yang terpenting adalah setiap orang bisa melihat pesanan yang sama dan statusnya dengan cara yang sama.",
+        ],
+        visual: "orders",
+        relatedSlugs: ["spreadsheet-atau-aplikasi-custom", "menyederhanakan-administrasi-umkm"],
+        seoTitle: "Mengapa Pencatatan Pesanan Perlu Terstruktur? | SOLVORA",
+        seoDescription:
+          "Pesanan yang tersebar di chat mudah terlewat. Pelajari informasi minimum yang perlu dicatat dan cara memilih alur yang sesuai dengan skala bisnis.",
+        status: "published",
+        content: [
+          {
+            heading: "Ketika chat tidak lagi cukup",
+            paragraphs: [
+              "Chat menyimpan percakapan, bukan ringkasan. Pesanan yang sudah dibalas, sedang diproduksi, dan siap dikirim bisa tercampur dalam satu alur pesan yang sama.",
+              "Akibatnya, tim mengulang pertanyaan, pelanggan menunggu tanpa kabar, dan pemilik bisnis baru menyadari ada pesanan yang terlewat saat meninjau ulang percakapan.",
+            ],
+          },
+          {
+            heading: "Informasi minimum yang perlu konsisten",
+            paragraphs: [
+              "Anda tidak perlu langsung membangun sistem besar. Mulailah dengan menyepakati beberapa informasi yang harus ada di setiap pesanan.",
+            ],
+            list: [
+              "Identitas pelanggan dan kanal asal pesanan.",
+              "Produk, jumlah, ukuran, atau variasi yang dipesan.",
+              "Status pesanan yang jelas: masuk, diproses, siap, atau selesai.",
+              "Catatan pembayaran dan perkiraan penyerahan.",
+            ],
+          },
+          {
+            heading: "Pilih alur yang bisa dijalankan tim",
+            paragraphs: [
+              "Jika tim masih kecil, spreadsheet terstruktur dengan kolom yang konsisten sering lebih efektif daripada aplikasi yang belum terbiasa dipakai. Kuncinya adalah disiplin mengisi dan melihat data yang sama.",
+              "Ketika jumlah pesanan dan orang yang terlibat bertambah, barulah pertimbangkan dashboard atau sistem yang mengotomatisasi ringkasan dan notifikasi.",
+            ],
+          },
+          {
+            heading: "Kesimpulan",
+            paragraphs: [
+              "Pencatatan yang baik membantu bisnis melihat pekerjaan yang sedang berjalan, bukan sekadar menyimpan arsip. SOLVORA selalu memulai dari alur pesanan Anda saat ini, lalu mencari bentuk pencatatan paling sederhana yang tetap bisa dipakai sehari-hari.",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "spreadsheet-atau-aplikasi-custom",
+        title: "Spreadsheet atau Aplikasi Custom: Solusi Mana yang Tepat untuk Bisnis Anda?",
+        category: "Business Systems",
+        excerpt:
+          "Spreadsheet membantu memulai, tetapi mulai terbatas saat data dan pengguna bertambah. Kami bahas cara menilai kapan sistem khusus lebih masuk akal.",
+        introduction: [
+          "Pertanyaan ini hampir selalu muncul dalam konsultasi. Jawabannya tidak selalu aplikasi custom, dan tidak pula selalu spreadsheet.",
+          "Keduanya adalah alat. Yang perlu dinilai adalah kebutuhan bisnis: seberapa besar data, berapa orang yang menggunakannya, dan seberapa sering alur kerja berubah.",
+        ],
+        visual: "system",
+        relatedSlugs: ["pencatatan-pesanan-terstruktur", "apakah-semua-bisnis-perlu-aplikasi"],
+        seoTitle: "Spreadsheet atau Aplikasi Custom? | SOLVORA Insights",
+        seoDescription:
+          "Panduan memilih antara spreadsheet dan aplikasi custom berdasarkan jumlah data, pengguna, dan kompleksitas alur kerja bisnis.",
+        status: "published",
+        content: [
+          {
+            heading: "Kapan spreadsheet masih tepat",
+            paragraphs: [
+              "Spreadsheet sangat berguna untuk memulai. Biayanya rendah, mudah disalin, dan bisa disesuaikan dengan cepat saat proses belum stabil.",
+              "Untuk pencatatan harian dengan jumlah baris dan pengguna yang masih terbatas, spreadsheet yang rapi sering sudah cukup membantu.",
+            ],
+          },
+          {
+            heading: "Tanda spreadsheet mulai memberi batas",
+            paragraphs: [
+              "Kesulitan biasanya muncul ketika beberapa orang mengubah file yang sama, rumus menjadi sulit dilacak, atau ringkasan harus dibuat ulang setiap hari.",
+              "Pada titik ini, masalahnya bukan lagi pada spreadsheet, melainkan pada alur kerja yang sudah lebih kompleks dari alat yang dipakai.",
+            ],
+            list: [
+              "Beberapa versi file beredar dan tidak jelas mana yang terbaru.",
+              "Rekap harian memakan waktu lebih lama dari pekerjaan inti.",
+              "Akses dan hak ubah sulit dibatasi sesuai peran.",
+            ],
+          },
+          {
+            heading: "Kapan sistem khusus masuk akal",
+            paragraphs: [
+              "Aplikasi custom mulai bernilai ketika ada alur kerja yang khas, beberapa bagian harus terhubung, atau aturan bisnis tidak bisa disederhanakan menjadi kolom spreadsheet.",
+              "Sistem juga bisa membantu jika Anda ingin proses berjalan konsisten tanpa bergantung pada satu orang yang memahami file.",
+            ],
+          },
+          {
+            heading: "Kesimpulan",
+            paragraphs: [
+              "Pilih alat seukuran masalahnya. Spreadsheet yang terstruktur sering menjadi langkah awal yang baik; sistem khusus menjadi pilihan ketika alur kerja menuntutnya. Di SOLVORA, rekomendasi teknologi selalu mengikuti hasil pemetaan kebutuhan, bukan sebaliknya.",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "tanda-bisnis-perlu-sistem-inventory",
+        title: "5 Tanda Bisnis Anda Membutuhkan Sistem Inventory",
+        category: "Inventory Management",
+        excerpt:
+          "Stok sering baru terasa bermasalah saat barang habis atau data tidak cocok. Kami bahas tanda awal bahwa inventaris perlu dirapikan.",
+        introduction: [
+          "Inventaris sering menjadi masalah yang terasa mendadak. Barang yang dikira masih ada ternyata habis, atau stok yang tercatat tidak sesuai dengan kondisi di gudang.",
+          "Sebelum memutuskan membeli sistem, ada baiknya mengenali tanda-tanda bahwa pengelolaan stok mulai membutuhkan alur yang lebih jelas.",
+        ],
+        visual: "inventory",
+        relatedSlugs: ["pencatatan-pesanan-terstruktur", "spreadsheet-atau-aplikasi-custom"],
+        seoTitle: "Tanda Bisnis Perlu Sistem Inventory | SOLVORA",
+        seoDescription:
+          "Lima tanda bahwa pengelolaan stok mulai perlu dirapikan: stok sulit dipantau, data tidak konsisten, barang habis, pencatatan berulang, dan keputusan pembelian menebak.",
+        status: "published",
+        content: [
+          {
+            heading: "Tanda-tanda yang perlu diperhatikan",
+            paragraphs: [
+              "Tanda pertama adalah stok baru dicek ketika ada pesanan. Tanda kedua adalah data di buku, spreadsheet, dan kondisi lapangan tidak pernah sama persis. Keduanya membuat tim sulit mempercayai angka yang ada.",
+              "Tanda berikutnya muncul dalam keseharian: barang tertentu habis di saat ramai, barang lain menumpuk, dan keputusan pembelian masih mengandalkan perkiraan.",
+            ],
+            list: [
+              "Stok dicek hanya saat ada pesanan masuk.",
+              "Catatan stok berbeda antar tempat atau antar orang.",
+              "Barang sering habis mendadak atau justru menumpuk.",
+              "Tim mengulang pencatatan yang sama setiap hari.",
+              "Keputusan pembelian masih berdasarkan ingatan, bukan data.",
+            ],
+          },
+          {
+            heading: "Mulai dari alur, bukan dari aplikasi",
+            paragraphs: [
+              "Sebelum memilih sistem, tetapkan dulu apa yang dihitung: barang masuk, barang keluar, stok minimum, dan siapa yang berhak mengubah data.",
+              "Dengan aturan yang jelas, alat sederhana pun bisa membantu. Tanpa aturan, sistem apa pun akan tetap menghasilkan data yang tidak konsisten.",
+            ],
+          },
+          {
+            heading: "Kesimpulan",
+            paragraphs: [
+              "Sistem inventory membantu ketika data stok perlu dipercaya bersama, bukan hanya disimpan. SOLVORA biasanya memulai dari pemetaan alur barang, lalu menentukan apakah pencatatan yang lebih rapi sudah cukup atau memang dibutuhkan sistem yang lebih terstruktur.",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "menyederhanakan-administrasi-umkm",
+        title: "Administrasi UMKM Terasa Rumit? Ini Cara Menyederhanakannya",
+        category: "Business Automation",
+        excerpt:
+          "Form, rekap, dan laporan yang dikerjakan berulang menyita waktu. Kami bahas pendekatan sederhana untuk menata pekerjaan administratif harian.",
+        introduction: [
+          "Administrasi sering tidak terasa berat saat dilakukan sekali. Yang melelahkan adalah mengerjakannya berulang: mencatat ulang, menyalin data, dan menyusun ringkasan yang sama.",
+          "Menyederhanakannya tidak selalu berarti menambah aplikasi. Sering kali yang dibutuhkan adalah menyepakati apa yang dicatat dan di mana datanya disimpan.",
+        ],
+        visual: "automation",
+        relatedSlugs: ["pencatatan-pesanan-terstruktur", "kapan-umkm-perlu-website"],
+        seoTitle: "Cara Menyederhanakan Administrasi UMKM | SOLVORA",
+        seoDescription:
+          "Pendekatan praktis menata data, dokumen, dan pekerjaan administratif berulang agar bisnis lebih terstruktur tanpa langsung menambah sistem rumit.",
+        status: "published",
+        content: [
+          {
+            heading: "Pisahkan yang perlu dicatat dan yang bisa diringkas",
+            paragraphs: [
+              "Mulailah dengan daftar pekerjaan administratif yang benar-benar diperlukan. Pisahkan data yang harus disimpan detail, seperti pesanan dan pembayaran, dari informasi yang hanya perlu dilihat sekilas.",
+              "Banyak bisnis menyimpan terlalu banyak salinan dari data yang sama. Mengurangi duplikasi sering lebih membantu daripada menambah fitur baru.",
+            ],
+          },
+          {
+            heading: "Satu tempat untuk data yang sama",
+            paragraphs: [
+              "Pilih satu sumber data utama untuk setiap kebutuhan. Jika data penjualan sudah dicatat di satu tempat, jangan membuat catatan lain yang harus diperbarui terpisah.",
+            ],
+            list: [
+              "Tentukan satu tempat untuk data pesanan dan pelanggan.",
+              "Gunakan nama kolom yang sama di seluruh catatan.",
+              "Simpan dokumen penting di lokasi yang mudah ditemukan tim.",
+            ],
+          },
+          {
+            heading: "Otomatisasi hanya untuk pekerjaan yang benar-benar berulang",
+            paragraphs: [
+              "Otomatisasi paling berguna untuk tugas yang sama dilakukan terus-menerus, misalnya membuat ringkasan harian atau mengirim notifikasi status.",
+              "Jika alurnya belum jelas, otomatisasi justru mempercepat kesalahan. Rapikan prosesnya lebih dulu, lalu tambahkan otomasi yang memang dibutuhkan.",
+            ],
+          },
+          {
+            heading: "Kesimpulan",
+            paragraphs: [
+              "Administrasi yang sederhana membantu pemilik bisnis kembali fokus pada pelanggan dan produk. SOLVORA memulai dari pekerjaan yang paling sering diulang, lalu mencari solusi terkecil yang bisa menguranginya.",
+            ],
+          },
+        ],
+      },
+      {
+        slug: "apakah-semua-bisnis-perlu-aplikasi",
+        title: "Apakah Semua Bisnis Benar-Benar Membutuhkan Aplikasi?",
+        category: "Digital Transformation",
+        excerpt:
+          "Tidak semua masalah bisnis perlu aplikasi. Kami bahas cara memetakan kebutuhan lebih dulu agar teknologi benar-benar menyederhanakan kerja.",
+        introduction: [
+          "Jawaban singkatnya: tidak. Aplikasi membantu ketika masalah yang dihadapi memang bisa diselesaikan lebih baik dengan sistem, bukan karena teknologi tersebut terlihat modern.",
+          "Bisnis sering dihadapkan pada pilihan alat sebelum sempat bertanya apa yang sebenarnya ingin dibenahi. Kebiasaan ini yang ingin kami ubah.",
+        ],
+        visual: "strategy",
+        relatedSlugs: ["spreadsheet-atau-aplikasi-custom", "kapan-umkm-perlu-website"],
+        seoTitle: "Apakah Semua Bisnis Perlu Aplikasi? | SOLVORA",
+        seoDescription:
+          "Teknologi harus mengikuti kebutuhan bisnis. Pelajari cara memetakan masalah dan memilih solusi yang seukuran kondisi bisnis Anda.",
+        status: "published",
+        content: [
+          {
+            heading: "Aplikasi adalah alat, bukan tujuan",
+            paragraphs: [
+              "Aplikasi bisa merapikan data, mempercepat ringkasan, dan menyatukan alur kerja. Namun, aplikasi tidak memperbaiki proses yang belum dipahami dengan jelas.",
+              "Sebelum memilih alat, pastikan Anda bisa menjelaskan masalahnya dalam satu kalimat sederhana: apa yang sering terlewat, berulang, atau sulit dilihat.",
+            ],
+          },
+          {
+            heading: "Mulai dari masalah yang dirasakan",
+            paragraphs: [
+              "Pemilik bisnis biasanya sudah tahu bagian mana yang menyulitkan. Pertanyaannya adalah apakah masalah itu bisa diselesaikan dengan kebiasaan baru, pencatatan yang lebih rapi, atau benar-benar membutuhkan sistem.",
+              "Pendekatan ini membuat keputusan teknologi lebih tenang dan lebih mudah dievaluasi kemudian.",
+            ],
+          },
+          {
+            heading: "Pilih solusi seukuran kebutuhan",
+            paragraphs: [
+              "Solusi bisa berupa spreadsheet terstruktur, dashboard sederhana, otomasi ringan, website, atau sistem khusus. Tidak ada satu jawaban untuk semua bisnis.",
+            ],
+            list: [
+              "Pencatatan masih sederhana: rapikan format dan alurnya dulu.",
+              "Ringkasan sering dibuat ulang: pertimbangkan dashboard.",
+              "Pekerjaan administratif berulang: pertimbangkan otomasi.",
+              "Alur kerja khusus dan saling terhubung: pertimbangkan sistem khusus.",
+            ],
+          },
+          {
+            heading: "Kesimpulan",
+            paragraphs: [
+              "Bisnis tidak membutuhkan aplikasi hanya karena aplikasi tersedia. SOLVORA meyakini solusi terbaik adalah solusi yang menyederhanakan pekerjaan hari ini dan bisa dikembangkan saat kebutuhan berubah.",
+            ],
+          },
+        ],
+      },
+    ] as InsightArticle[],
   },
 
   faq: {
@@ -561,3 +882,12 @@ const solvora = {
 export const siteConfig = { ...legacy, ...solvora };
 
 export const whatsappConfigured = siteConfig.contact.whatsappNumber.trim().length > 0;
+
+/** Hanya artikel berstatus published yang tampil di listing, detail, dan sitemap. */
+export const publishedInsights: InsightArticle[] = siteConfig.insights.articles.filter(
+  (article) => article.status === "published",
+);
+
+export function getPublishedInsight(slug: string): InsightArticle | undefined {
+  return publishedInsights.find((article) => article.slug === slug);
+}

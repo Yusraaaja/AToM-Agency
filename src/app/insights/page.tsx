@@ -4,15 +4,16 @@ import { PageHero } from "@/components/PageHero";
 import { InsightsSection } from "@/components/InsightsSection";
 import { CTABand } from "@/components/CTABand";
 
+const description =
+  "Wawasan praktis tentang pengelolaan bisnis, website, sistem informasi, dan otomatisasi untuk membantu UMKM bekerja lebih terstruktur.";
+
 export const metadata: Metadata = {
-  title: "Insights — Belajar Bisnis & Teknologi",
-  description:
-    "Ruang belajar SOLVORA untuk UMKM dan bisnis berkembang: manajemen bisnis, transformasi digital, otomasi, dan kehadiran digital.",
+  title: { absolute: "Business Insights | SOLVORA" },
+  description,
   alternates: { canonical: "/insights" },
   openGraph: {
-    title: "Insights — Belajar Bisnis & Teknologi",
-    description:
-      "Ruang belajar SOLVORA untuk UMKM dan bisnis berkembang: manajemen bisnis, transformasi digital, otomasi, dan kehadiran digital.",
+    title: "Business Insights | SOLVORA",
+    description,
   },
 };
 
